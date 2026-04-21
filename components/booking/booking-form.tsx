@@ -101,7 +101,7 @@ export function BookingForm() {
       <Container className="max-w-6xl">
         <header className="mb-12 max-w-3xl">
           <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-primary">
-            Uber-style booking clarity
+            Guided shoot booking
           </p>
           <h1 className="text-5xl font-black tracking-display text-on-surface md:text-6xl">
             Book fast. <br />

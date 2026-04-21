@@ -15,7 +15,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
   return (
     <div
       className={cn(
-        "fixed inset-x-4 top-[78px] z-40 origin-top rounded-[10px] border border-outline-variant/80 bg-white/92 p-5 shadow-[0_16px_40px_rgba(8,32,51,0.1)] backdrop-blur-xl md:hidden",
+        "fixed inset-x-4 top-[78px] z-40 origin-top rounded-[10px] border border-outline-variant/80 bg-white/92 p-5 shadow-[0_16px_40px_rgba(8,32,51,0.1)] backdrop-blur-xl transition-all duration-200 md:hidden",
         open
           ? "pointer-events-auto scale-100 opacity-100"
           : "pointer-events-none scale-95 opacity-0"
