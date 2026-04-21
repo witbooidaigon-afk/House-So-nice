@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#35437e",
+                        "secondary-container": "#554825",
+                        "on-primary-fixed": "#241a00",
+                        "secondary-fixed-dim": "#d8c598",
+                        "on-tertiary-fixed": "#041451",
+                        "surface-container-highest": "#353534",
+                        "outline": "#99907e",
+                        "surface": "#131313",
+                        "surface-dim": "#131313",
+                        "background": "#131313",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#3b2f0e",
+                        "secondary": "#d8c598",
+                        "on-secondary-fixed-variant": "#524523",
+                        "surface-variant": "#353534",
+                        "on-primary-fixed-variant": "#584400",
+                        "on-surface": "#e5e2e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "tertiary-fixed": "#dde1ff",
+                        "on-secondary-fixed": "#241a00",
+                        "error-container": "#93000a",
+                        "outline-variant": "#4d4637",
+                        "on-primary-container": "#503d00",
+                        "primary": "#e6c364",
+                        "primary-fixed": "#ffe08f",
+                        "on-background": "#e5e2e1",
+                        "tertiary-container": "#9ba8eb",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed-dim": "#e6c364",
+                        "surface-bright": "#3a3939",
+                        "on-error": "#690005",
+                        "surface-tint": "#e6c364",
+                        "secondary-fixed": "#f5e1b2",
+                        "on-primary": "#3d2e00",
+                        "on-tertiary-container": "#2e3b77",
+                        "surface-container": "#201f1f",
+                        "inverse-on-surface": "#313030",
+                        "inverse-primary": "#755b00",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary": "#1e2b66",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-container": "#c9b78b",
+                        "on-surface-variant": "#d0c5b2",
+                        "tertiary-fixed-dim": "#b9c3ff",
+                        "tertiary": "#b9c4ff",
+                        "primary-container": "#c9a84c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(32, 31, 31, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #e6c364 0%, #c9a84c 100%);
+        }
+        .ghost-border {
+            border: 1px solid rgba(230, 195, 100, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- Auth Navigation Suppression - As per Shell Visibility Rule -->
+<main class="min-h-screen relative flex items-center justify-center overflow-hidden py-20 px-4">
+<!-- Background Imagery (Architectural Context) -->
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover opacity-30 grayscale" data-alt="Ultra-modern architectural luxury villa with sharp lines and floor-to-ceiling glass windows during blue hour with warm interior glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJc1BOtP0h88CUwwGW3NyUyuDCuN6YpiThMpY8cnU10gGvynYCUOa29nzmb8IPIWjY6jLxp7X_LMThwpZPtoA3UqWPyNio1S_m88fBSpzqBuuMgdihwpVIfbku_sJ5DA7t9AeE_1aSdFNHwFcvMeCZnGviVkqRlBuFM7oUfLx-gHRMn6qY_9tnVp-kKm-VSB39qM_inoqx3U5j5yQqPGRWoxkwVSZPcps1DCNEN-IuZO20BFMz95N3ByXVsJPwwVTuWIUf0UQpjQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/80"></div>
+</div>
+<!-- Auth Container -->
+<div class="relative z-10 w-full max-w-lg">
+<!-- Branding Header -->
+<div class="text-center mb-12">
+<h1 class="text-3xl md:text-4xl font-black tracking-[-0.04em] text-on-surface uppercase mb-2">24HR SHOOTS</h1>
+<p class="text-on-surface-variant font-light tracking-wide text-sm opacity-60">ARCHITECTURAL PRECISION DELIVERED.</p>
+</div>
+<!-- Login/Signup Panel -->
+<div class="surface-container glass-panel ghost-border rounded-lg p-8 md:p-12">
+<!-- Tab Toggle -->
+<div class="flex gap-8 mb-10 border-b border-outline-variant/30">
+<button class="pb-4 text-sm font-bold tracking-[0.1em] text-primary border-b-2 border-primary transition-all uppercase">
+                        Login
+                    </button>
+<button class="pb-4 text-sm font-bold tracking-[0.1em] text-on-surface-variant/50 hover:text-on-surface transition-all uppercase">
+                        Create Account
+                    </button>
+</div>
+<!-- Form Section -->
+<form class="space-y-8">
+<div class="space-y-6">
+<!-- Email Input -->
+<div class="group">
+<label class="block text-[10px] font-bold tracking-[0.2em] text-on-surface-variant/70 uppercase mb-2">Email Address</label>
+<input class="w-full bg-surface-container-lowest/50 border-none border-b border-outline-variant/50 focus:border-primary focus:ring-0 text-on-surface placeholder:text-on-surface-variant/30 transition-all py-3 px-0" placeholder="arch@studio.com" type="email"/>
+</div>
+<!-- Password Input -->
+<div class="group">
+<label class="block text-[10px] font-bold tracking-[0.2em] text-on-surface-variant/70 uppercase mb-2">Password</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest/50 border-none border-b border-outline-variant/50 focus:border-primary focus:ring-0 text-on-surface placeholder:text-on-surface-variant/30 transition-all py-3 px-0" placeholder="••••••••" type="password"/>
+<button class="absolute right-0 bottom-3 text-on-surface-variant/50 hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-lg">visibility_off</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="gold-gradient w-full py-4 rounded-lg text-on-primary font-bold tracking-[0.05em] shadow-2xl hover:scale-[1.01] active:scale-[0.98] transition-all duration-200" type="submit">
+                        ACCESS DASHBOARD
+                    </button>
+<!-- Forgot Link -->
+<div class="text-center">
+<a class="text-xs text-on-surface-variant/50 hover:text-primary transition-colors tracking-wide" href="#">Trouble accessing your account?</a>
+</div>
+<!-- Divider -->
+<div class="flex items-center gap-4 py-2">
+<div class="h-px flex-1 bg-outline-variant/20"></div>
+<span class="text-[10px] font-bold text-on-surface-variant/30 tracking-[0.2em] uppercase">OR CONNECT WITH</span>
+<div class="h-px flex-1 bg-outline-variant/20"></div>
+</div>
+<!-- Social Logins -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 py-3 px-4 surface-container-high hover:bg-surface-container-highest transition-colors rounded-lg border border-outline-variant/10" type="button">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-1 .67-2.28 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.67-.35-1.39-.35-2.09s.13-1.42.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+<span class="text-xs font-bold tracking-wider">GOOGLE</span>
+</button>
+<button class="flex items-center justify-center gap-3 py-3 px-4 surface-container-high hover:bg-surface-container-highest transition-colors rounded-lg border border-outline-variant/10" type="button">
+<svg class="w-4 h-4 fill-on-surface" viewbox="0 0 24 24">
+<path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.341-3.369-1.341-.454-1.152-1.11-1.459-1.11-1.459-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"></path>
+</svg>
+<span class="text-xs font-bold tracking-wider">GITHUB</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Footer Text -->
+<div class="mt-8 text-center">
+<p class="text-[10px] text-on-surface-variant/40 tracking-[0.1em]">
+                    SECURE ACCESS PROVIDED BY 24HR SHOOTS PORTAL. <br/>
+                    ALL ACTIONS ARE LOGGED FOR PROJECT INTEGRITY.
+                </p>
+</div>
+</div>
+<!-- Decorative Elements -->
+<div class="absolute top-10 left-10 w-32 h-32 border-l border-t border-primary/20 opacity-20 hidden md:block"></div>
+<div class="absolute bottom-10 right-10 w-32 h-32 border-r border-b border-primary/20 opacity-20 hidden md:block"></div>
+</main>
+<!-- Footer - Simplified for Focus Journey -->
+<footer class="bg-surface-container-lowest py-10 px-8">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<span class="text-[10px] font-bold text-on-surface tracking-[0.15em] uppercase opacity-80">© 2024 24HR SHOOTS.</span>
+<div class="flex gap-8">
+<a class="text-[10px] font-bold text-on-surface-variant/50 hover:text-primary tracking-widest uppercase transition-colors" href="#">Privacy Policy</a>
+<a class="text-[10px] font-bold text-on-surface-variant/50 hover:text-primary tracking-widest uppercase transition-colors" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</body></html>

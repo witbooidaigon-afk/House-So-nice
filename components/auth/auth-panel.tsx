@@ -1,0 +1,197 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+
+import { brandName, imageLibrary } from "@/data/site";
+
+import { buttonStyles } from "@/components/ui/button";
+import { Container } from "@/components/ui/container";
+
+export function AuthPanel() {
+  const [tab, setTab] = useState<"track" | "access">("track");
+
+  return (
+    <>
+      <main className="relative min-h-screen overflow-hidden py-20">
+        <div className="absolute inset-0">
+          <Image
+            src={imageLibrary.hero}
+            alt=""
+            fill
+            priority
+            className="object-cover opacity-30 grayscale"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-background/80" />
+        </div>
+        <Container className="relative z-10 flex min-h-[calc(100vh-10rem)] items-center justify-center">
+          <div className="w-full max-w-lg">
+            <div className="mb-12 text-center">
+              <h1 className="text-3xl font-black uppercase tracking-tightest text-on-surface md:text-4xl">
+                {brandName}
+              </h1>
+              <p className="mt-2 text-sm font-light uppercase tracking-[0.15em] text-on-surface-variant/70">
+                LIVE SHOOT TRACKING ACCESS
+              </p>
+            </div>
+
+            <div className="ghost-border rounded-[8px] bg-surface-container/70 p-8 backdrop-blur-xl md:p-12">
+              <div className="mb-10 flex gap-8 border-b border-outline-variant/30">
+                <button
+                  type="button"
+                  className={
+                    tab === "track"
+                      ? "border-b-2 border-primary pb-4 text-sm font-bold uppercase tracking-[0.1em] text-primary"
+                      : "pb-4 text-sm font-bold uppercase tracking-[0.1em] text-on-surface-variant/50 hover:text-on-surface"
+                  }
+                  onClick={() => setTab("track")}
+                >
+                  Track Our Shoots
+                </button>
+                <button
+                  type="button"
+                  className={
+                    tab === "access"
+                      ? "border-b-2 border-primary pb-4 text-sm font-bold uppercase tracking-[0.1em] text-primary"
+                      : "pb-4 text-sm font-bold uppercase tracking-[0.1em] text-on-surface-variant/50 hover:text-on-surface"
+                  }
+                  onClick={() => setTab("access")}
+                >
+                  Get Access
+                </button>
+              </div>
+
+              <form className="space-y-8">
+                <div className="space-y-6">
+                  {tab === "track" ? (
+                    <>
+                      <label className="block">
+                        <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/70">
+                          Booking Reference
+                        </span>
+                        <input
+                          className="w-full border-0 border-b border-outline-variant/50 bg-surface-container-lowest/50 px-0 py-3 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none"
+                          placeholder="HSN-2048"
+                          type="text"
+                        />
+                      </label>
+
+                      <label className="block">
+                        <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/70">
+                          Email Address
+                        </span>
+                        <input
+                          className="w-full border-0 border-b border-outline-variant/50 bg-surface-container-lowest/50 px-0 py-3 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none"
+                          placeholder="client@housesonice.com"
+                          type="email"
+                        />
+                      </label>
+
+                      <label className="block">
+                        <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/70">
+                          Mobile Number
+                        </span>
+                        <input
+                          className="w-full border-0 border-b border-outline-variant/50 bg-surface-container-lowest/50 px-0 py-3 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none"
+                          placeholder="+27 82 000 0000"
+                          type="tel"
+                        />
+                      </label>
+                    </>
+                  ) : (
+                    <>
+                      <label className="block">
+                        <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/70">
+                          Full Name
+                        </span>
+                        <input
+                          className="w-full border-0 border-b border-outline-variant/50 bg-surface-container-lowest/50 px-0 py-3 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none"
+                          placeholder="Listing agent or host"
+                          type="text"
+                        />
+                      </label>
+
+                      <label className="block">
+                        <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/70">
+                          Email Address
+                        </span>
+                        <input
+                          className="w-full border-0 border-b border-outline-variant/50 bg-surface-container-lowest/50 px-0 py-3 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none"
+                          placeholder="client@housesonice.com"
+                          type="email"
+                        />
+                      </label>
+
+                      <label className="block">
+                        <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/70">
+                          Mobile Number
+                        </span>
+                        <input
+                          className="w-full border-0 border-b border-outline-variant/50 bg-surface-container-lowest/50 px-0 py-3 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none"
+                          placeholder="+27 82 000 0000"
+                          type="tel"
+                        />
+                      </label>
+
+                      <label className="block">
+                        <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/70">
+                          Property Address
+                        </span>
+                        <input
+                          className="w-full border-0 border-b border-outline-variant/50 bg-surface-container-lowest/50 px-0 py-3 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none"
+                          placeholder="123 Signature Ave, Mayfair"
+                          type="text"
+                        />
+                      </label>
+                    </>
+                  )}
+                </div>
+
+                <Link
+                  href="/tracking"
+                  className={buttonStyles("primary", "lg", true)}
+                >
+                  {tab === "track" ? "Open Live Tracking" : "Request Tracking Access"}
+                </Link>
+
+                <div className="text-center">
+                  <a
+                    className="text-xs tracking-wide text-on-surface-variant/60 hover:text-primary"
+                    href="#"
+                  >
+                    Need help finding the booking reference?
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="rounded-[8px] border border-outline-variant/10 bg-surface-container-high px-4 py-4">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
+                      Shooters Out
+                    </p>
+                    <p className="mt-3 text-3xl font-bold text-on-surface">03</p>
+                  </div>
+                  <div className="rounded-[8px] border border-outline-variant/10 bg-surface-container-high px-4 py-4">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
+                      Queue Load
+                    </p>
+                    <p className="mt-3 text-3xl font-bold text-primary">65%</p>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <div className="mt-8 text-center">
+              <p className="text-[10px] tracking-[0.12em] text-on-surface-variant/40">
+                LIVE STATUS ACCESS PROVIDED BY {brandName.toUpperCase()}.
+                <br />
+                CHECK SHOOT PROGRESS, FIELD LOAD, AND DELIVERY STAGE.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </main>
+    </>
+  );
+}

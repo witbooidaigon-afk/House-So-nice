@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House So Nice — Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #00BFFF;
+      --primary-container: #D8F4FF;
+      --on-primary: #031723;
+      --on-surface: #082033;
+      --on-surface-variant: #4B6A82;
+      --surface-container: #ECF5FB;
+      --surface-container-low: #F4F9FD;
+      --surface-container-high: #E2EEF7;
+      --surface-container-highest: #D4E5F2;
+      --outline-variant: #C7D9E8;
+      --outline: #7D9EB9;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: #ffffff;
+      color: var(--on-surface);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Animations ── */
+    @keyframes camera-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0,191,255,0.3); }
+      60% { box-shadow: 0 0 0 10px rgba(0,191,255,0); }
+    }
+    @keyframes dot-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .pulse-dot {
+      display: inline-flex;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: dot-pulse 2s ease-in-out infinite;
+    }
+    .camera-pulse { animation: camera-pulse 2.8s ease-in-out infinite; }
+    .fade-in { animation: fade-up 0.7s ease forwards; }
+    .fade-in-delay { animation: fade-up 0.7s ease 0.15s forwards; opacity: 0; }
+    .float-badge { animation: float 6s ease-in-out infinite; }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── Paper panel ── */
+    .paper-panel {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(0,191,255,0.15);
+      box-shadow: 0 16px 48px rgba(18,74,116,0.07);
+      backdrop-filter: blur(12px);
+    }
+
+    /* ────────────────────────────────────────
+       HEADER
+    ──────────────────────────────────────── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.92);
+      border-bottom: 1px solid var(--outline-variant);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 24px rgba(8,32,51,0.06);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      max-width: 80rem;
+      margin: 0 auto;
+    }
+    .logo {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(8,32,51,0.6);
+      text-decoration: none;
+      transition: color 0.18s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .btn-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--outline-variant);
+      background: rgba(255,255,255,0.85);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(8,32,51,0.65);
+      cursor: pointer;
+      transition: border-color 0.18s, color 0.18s;
+      text-decoration: none;
+    }
+    .btn-track:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #48d6ff 0%, #00bfff 55%, #0094d1 100%);
+      color: var(--on-primary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      transition: transform 0.15s;
+      text-decoration: none;
+      border: none;
+    }
+    .btn-primary:hover { transform: scale(0.98); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(0,191,255,0.22);
+      background: rgba(255,255,255,0.85);
+      color: var(--primary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+    .btn-ghost:hover { background: rgba(0,191,255,0.08); }
+    .btn-primary-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #48d6ff 0%, #00bfff 55%, #0094d1 100%);
+      color: var(--on-primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      transition: transform 0.15s;
+      text-decoration: none;
+      border: none;
+    }
+    .btn-primary-lg:hover { transform: scale(0.98); }
+
+    /* ────────────────────────────────────────
+       HERO
+    ──────────────────────────────────────── */
+    .hero {
+      padding-top: 6rem;
+    }
+    .hero-container {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 0;
+    }
+
+    /* Ticker */
+    .ticker {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .ticker-live {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .ticker-live span {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.32em;
+      color: var(--primary);
+    }
+    .ticker-items {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--on-surface-variant);
+    }
+    .ticker-items .sep { color: var(--outline-variant); }
+    .ticker-items .accent { color: var(--primary); }
+
+    /* Two column */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 1023px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+    }
+
+    /* Headline */
+    .hero-headline {
+      font-family: var(--font-sans);
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      font-weight: 600;
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin-bottom: 2rem;
+    }
+    .hero-headline .italic { font-style: italic; }
+    .hero-headline .roman { font-style: normal; }
+
+    .hero-copy {
+      font-size: 1.0625rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--on-surface-variant);
+      max-width: 28rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Entry card */
+    .entry-card {
+      border-radius: 2rem;
+      padding: 2rem;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--on-surface-variant);
+      margin-bottom: 0.5rem;
+    }
+    .field-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--outline-variant);
+      background: transparent;
+      padding: 0.75rem 0;
+      font-size: 1rem;
+      font-family: var(--font-sans);
+      color: var(--on-surface);
+      outline: none;
+      transition: border-color 0.18s;
+    }
+    .field-input::placeholder { color: rgba(75,106,130,0.3); }
+    .field-input:focus { border-bottom-color: var(--primary); }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .chip {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      background: var(--surface-container-highest);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-sans);
+      transition: background 0.15s, color 0.15s;
+    }
+    .chip:hover { background: var(--surface-container-high); }
+    .chip.active { background: var(--primary); color: var(--on-primary); }
+
+    .entry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+    .entry-group label { display: block; }
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    /* Right visual */
+    .hero-right {
+      position: relative;
+    }
+    .hero-image-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2.5rem;
+      aspect-ratio: 4/5;
+    }
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s ease;
+    }
+    .hero-image-wrap:hover img { transform: scale(1.02); }
+    .hero-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(3,17,24,0.72) 0%, rgba(3,17,24,0.08) 50%, transparent 100%);
+    }
+    .hero-image-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 2rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .caption-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.4rem;
+    }
+    .caption-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.01em;
+    }
+    .caption-sub {
+      font-size: 0.8125rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 300;
+      margin-top: 0.25rem;
+    }
+    .camera-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem; height: 3rem;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      color: var(--primary);
+      flex-shrink: 0;
+      animation: camera-pulse 2.8s ease-in-out infinite;
+    }
+    .camera-icon-btn svg { width: 1.25rem; height: 1.25rem; }
+
+    /* Floating badges */
+    .badge-track {
+      position: absolute;
+      top: 2.5rem;
+      left: -1.5rem;
+      border-radius: 1.4rem;
+      padding: 1rem 1.25rem;
+      animation: float 6s ease-in-out infinite;
+    }
+    .badge-24 {
+      position: absolute;
+      bottom: 7rem;
+      right: -1.25rem;
+      border-radius: 1.4rem;
+      padding: 1rem 1.25rem;
+      animation: float 6s ease-in-out 1.5s infinite;
+    }
+    .badge-track-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.25rem;
+    }
+    .badge-track-label span {
+      font-size: 0.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--primary);
+    }
+    .badge-ref {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .badge-24-label {
+      font-size: 0.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--on-surface-variant);
+      margin-bottom: 0.25rem;
+    }
+    .badge-24-num {
+      font-size: 1.875rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--on-surface);
+      line-height: 1;
+    }
+    .badge-24-num em {
+      font-size: 1rem;
+      font-weight: 600;
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    /* ────────────────────────────────────────
+       WORKFLOW SECTION
+    ──────────────────────────────────────── */
+    .section {
+      padding: 6rem 2rem;
+    }
+    .section-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .section-heading {
+      font-family: var(--font-sans);
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      line-height: 1.05;
+      margin-bottom: 1.25rem;
+    }
+    .section-copy {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--on-surface-variant);
+      max-width: 40rem;
+      margin: 0 auto 3.5rem;
+    }
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 767px) { .workflow-grid { grid-template-columns: 1fr; } }
+    .workflow-card {
+      border-radius: 2rem;
+      padding: 2rem;
+    }
+    .workflow-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .step-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--primary);
+    }
+    .step-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem; height: 3rem;
+      border-radius: 50%;
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+    .step-icon.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      animation: camera-pulse 2.8s ease-in-out infinite;
+    }
+    .step-icon svg { width: 1.25rem; height: 1.25rem; }
+    .workflow-title {
+      font-family: var(--font-sans);
+      font-size: 1.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+    .workflow-desc {
+      font-size: 0.9375rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      margin-bottom: 2rem;
+    }
+    .workflow-tag {
+      display: inline-flex;
+      border-radius: 999px;
+      background: var(--surface-container);
+      padding: 0.5rem 1rem;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--on-surface-variant);
+    }
+
+    /* ────────────────────────────────────────
+       SERVICES SECTION
+    ──────────────────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    @media (max-width: 1023px) { .services-grid { grid-template-columns: 1fr; } }
+    .service-card {
+      overflow: hidden;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .service-card:hover { transform: translateY(-6px); }
+    .service-img {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .service-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .service-card:hover .service-img img { transform: scale(1.05); }
+    .service-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(3,17,24,0.45) 0%, transparent 60%);
+    }
+    .service-img-top {
+      position: absolute;
+      top: 1.25rem; left: 1.25rem; right: 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .service-badge-live {
+      padding: 0.5rem 0.75rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+    .service-badge-soon {
+      padding: 0.5rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.88);
+      color: var(--primary);
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+    .service-cam-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.75rem; height: 2.75rem;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.88);
+      color: var(--primary);
+    }
+    .service-cam-icon svg { width: 1.25rem; height: 1.25rem; }
+    .service-body { padding: 1.5rem; }
+    .service-title {
+      font-family: var(--font-sans);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+    }
+    .service-desc {
+      font-size: 0.9375rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+      margin-bottom: 1.5rem;
+    }
+    .service-tap {
+      display: inline-flex;
+      border-radius: 999px;
+      background: var(--surface-container);
+      padding: 0.5rem 1rem;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--on-surface-variant);
+    }
+
+    /* ────────────────────────────────────────
+       PRICING
+    ──────────────────────────────────────── */
+    .pricing-card {
+      max-width: 56rem;
+      margin: 3.5rem auto 0;
+      border-radius: 2.4rem;
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-camera {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.5rem; height: 3.5rem;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--on-primary);
+      animation: camera-pulse 2.8s ease-in-out infinite;
+    }
+    .pricing-camera svg { width: 1.5rem; height: 1.5rem; }
+    .pricing-tag {
+      display: inline-flex;
+      border-radius: 999px;
+      background: var(--primary-container);
+      padding: 0.5rem 1rem;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+    }
+    .pricing-name {
+      font-family: var(--font-sans);
+      font-size: 2.25rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+    }
+    .pricing-price {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .pricing-amount {
+      font-family: var(--font-sans);
+      font-size: 3.75rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--on-surface);
+      line-height: 1;
+    }
+    .pricing-cadence {
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--on-surface-variant);
+      padding-bottom: 0.5rem;
+    }
+    .pricing-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      list-style: none;
+    }
+    .pricing-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-radius: 1.4rem;
+      border: 1px solid rgba(199,217,232,0.7);
+      background: rgba(255,255,255,0.75);
+      padding: 1rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .check-icon { color: var(--primary); flex-shrink: 0; }
+    .pricing-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .pricing-note {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: var(--on-surface-variant);
+      max-width: 28rem;
+    }
+
+    /* ────────────────────────────────────────
+       PORTFOLIO
+    ──────────────────────────────────────── */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    @media (max-width: 1023px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 639px) { .portfolio-grid { grid-template-columns: 1fr 1fr; } }
+    .portfolio-card {
+      border-radius: 2rem;
+      padding: 0.75rem;
+    }
+    .portfolio-img {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      border-radius: 1.6rem;
+    }
+    .portfolio-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .portfolio-tag {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--primary);
+    }
+    .portfolio-body {
+      padding: 1.25rem 0.5rem 0.5rem;
+    }
+    .portfolio-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+    }
+    .portfolio-loc {
+      font-size: 0.8125rem;
+      font-weight: 300;
+      color: var(--on-surface-variant);
+      margin-top: 0.25rem;
+    }
+
+    /* ────────────────────────────────────────
+       FOOTER
+    ──────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--outline-variant);
+      background: rgba(255,255,255,0.8);
+      padding: 3.5rem 2rem;
+    }
+    .footer-inner {
+      max-width: 80rem;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .footer-brand {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--on-surface);
+    }
+    .footer-tagline {
+      font-size: 0.8125rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      margin-top: 0.75rem;
+      max-width: 24rem;
+    }
+    .footer-copy {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(8,32,51,0.4);
+      margin-top: 1.25rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(8,32,51,0.55);
+      text-decoration: none;
+      transition: color 0.18s;
+    }
+    .footer-links a:hover { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">House So Nice</a>
+      <ul class="nav-links">
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">How It Works</a></li>
+      </ul>
+      <div class="header-actions">
+        <a href="#" class="btn-track">
+          <span class="pulse-dot"></span>
+          Track Our Shoots
+        </a>
+        <a href="#" class="btn-primary">Ready to Book</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section style="position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;">
+
+    <!-- Video background -->
+    <video autoplay muted loop playsinline
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;"
+      src="https://videos.pexels.com/video-files/17224631/17224631-uhd_2560_1440_30fps.mp4">
+    </video>
+
+    <!-- Overlays -->
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(2,13,20,0.88) 0%,rgba(2,13,20,0.55) 55%,rgba(2,13,20,0.18) 100%);z-index:1;"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(2,13,20,0.6) 0%,transparent 50%);z-index:1;"></div>
+
+    <!-- Content -->
+    <div class="container" style="position:relative;z-index:2;padding-top:10rem;padding-bottom:6rem;">
+
+      <!-- Ticker -->
+      <div style="display:flex;align-items:center;gap:1.25rem;border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:1.25rem;margin-bottom:2.5rem;">
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-shrink:0;">
+          <span class="pulse-dot"></span>
+          <span style="font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.32em;color:var(--primary);">Live</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;font-size:0.6rem;font-weight:600;text-transform:uppercase;letter-spacing:0.22em;color:rgba(255,255,255,0.5);">
+          <span>Cape Town</span>
+          <span style="color:rgba(255,255,255,0.2);">·</span>
+          <span>3 Shooters Active</span>
+          <span style="color:rgba(255,255,255,0.2);">·</span>
+          <span style="color:var(--primary);">Queue 65%</span>
+          <span style="color:rgba(255,255,255,0.2);">·</span>
+          <span>Available Now</span>
+        </div>
+      </div>
+
+      <!-- Two column -->
+      <div style="display:grid;grid-template-columns:1fr 420px;gap:5rem;align-items:start;">
+
+        <!-- Headline -->
+        <div>
+          <h1 style="font-family:var(--font-sans);font-size:clamp(3rem,8vw,7.5rem);font-weight:700;line-height:0.9;letter-spacing:-0.03em;color:white;margin-bottom:1.5rem;">
+            shoot homes<br/>
+            so nice<br/>
+            they stop<br/>
+            the scroll
+          </h1>
+          <p style="font-size:1.0625rem;font-weight:300;line-height:1.9;color:rgba(255,255,255,0.6);max-width:28rem;">
+            Book fast, get cameras moving, and follow the job live from request to delivery.
+          </p>
+        </div>
+
+        <!-- Entry card -->
+        <div class="paper-panel" style="border-radius:2rem;padding:2rem;">
+          <!-- Live status row -->
+          <div style="display:flex;align-items:center;gap:0.75rem;background:var(--surface-container-low);border-radius:1.2rem;padding:0.75rem 1rem;margin-bottom:1.5rem;">
+            <span class="pulse-dot"></span>
+            <div>
+              <p style="font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.25em;color:var(--primary);">Live Service · Cape Town</p>
+              <p style="font-size:0.625rem;font-weight:600;color:var(--on-surface-variant);margin-top:2px;">3 Shooters Out · Queue 65% · Available Now</p>
+            </div>
+          </div>
+
+          <label>
+            <span class="field-label">Property Address</span>
+            <input class="field-input" type="text" placeholder="123 Signature Ave, Cape Town" />
+          </label>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.5rem;">
+            <div>
+              <span class="field-label">Type</span>
+              <div class="chips-row">
+                <button class="chip active" onclick="this.classList.toggle('active')">Residential</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Commercial</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Industrial</button>
+              </div>
+            </div>
+            <div>
+              <span class="field-label">When?</span>
+              <div class="chips-row">
+                <button class="chip" onclick="this.classList.toggle('active')">Today</button>
+                <button class="chip active" onclick="this.classList.toggle('active')">This Week</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Choose Date</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:1.75rem;display:flex;flex-direction:column;gap:0.75rem;">
+            <a href="#" class="btn-primary-lg" style="justify-content:center;">
+              Ready to Book
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="btn-ghost" style="justify-content:center;">Track Our Shoots</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WORKFLOW ── -->
+  <section class="section" style="background: rgba(244,249,253,0.6);">
+    <div class="container" style="text-align:center;">
+      <p class="section-label">How it works</p>
+      <h2 class="section-heading">Fast to book.<br/>Easy to follow.</h2>
+      <p class="section-copy">The flow is built like a service app. You make the request, we move the cameras, and the tracker keeps the whole shoot visible.</p>
+      <div class="workflow-grid">
+        <!-- Book -->
+        <div class="workflow-card paper-panel">
+          <div class="workflow-step">
+            <span class="step-num">1.</span>
+            <div class="step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7 3v4M17 3v4M3.5 9.5h17" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <h3 class="workflow-title">Book</h3>
+          <p class="workflow-desc">Send through the property details and the date you need us on site.</p>
+          <span class="workflow-tag">Start in under 2 minutes</span>
+        </div>
+        <!-- We Shoot -->
+        <div class="workflow-card paper-panel">
+          <div class="workflow-step">
+            <span class="step-num">2.</span>
+            <div class="step-icon active">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 8h3l1.5-2h5L16 8h3a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            </div>
+          </div>
+          <h3 class="workflow-title">We Shoot</h3>
+          <p class="workflow-desc">Our team arrives, captures the property, and updates the live tracking portal.</p>
+          <span class="workflow-tag">Camera team updates live</span>
+        </div>
+        <!-- You Receive -->
+        <div class="workflow-card paper-panel">
+          <div class="workflow-step">
+            <span class="step-num">3.</span>
+            <div class="step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <h3 class="workflow-title">You Receive</h3>
+          <p class="workflow-desc">Edited images delivered fast, with tracking available while the job moves.</p>
+          <span class="workflow-tag">Receive polished delivery fast</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ── -->
+  <section class="section">
+    <div class="container" style="text-align:center;">
+      <p class="section-label">Our capabilities</p>
+      <h2 class="section-heading">What we shoot now,<br/>and what lands next.</h2>
+      <div class="services-grid">
+        <!-- Real Estate -->
+        <div class="service-card paper-panel" style="text-align:left;">
+          <div class="service-img">
+            <img src="https://images.pexels.com/photos/20116484/pexels-photo-20116484.jpeg?cs=srgb&dl=pexels-stephanie-your-traveling-pen-pal-537689734-20116484.jpg&fm=jpg&w=700" alt="Real estate photography" />
+            <div class="service-img-overlay"></div>
+            <div class="service-img-top">
+              <span class="service-badge-live">Live</span>
+              <div class="service-cam-icon camera-pulse">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 8h3l1.5-2h5L16 8h3a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Real Estate Photography</h3>
+            <p class="service-desc">Wide-angle, HDR-processed architectural shots that command attention.</p>
+            <span class="service-tap">Tap to preview</span>
+          </div>
+        </div>
+        <!-- Drone -->
+        <div class="service-card paper-panel" style="text-align:left;">
+          <div class="service-img">
+            <img src="https://images.pexels.com/photos/36394726/pexels-photo-36394726.jpeg?cs=srgb&dl=pexels-jonathanborba-36394726.jpg&fm=jpg&w=700" alt="Drone media" />
+            <div class="service-img-overlay"></div>
+            <div class="service-img-top">
+              <span class="service-badge-soon">Coming Soon</span>
+              <div class="service-cam-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 8h3l1.5-2h5L16 8h3a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Drone Media</h3>
+            <p class="service-desc">Aerial coverage for premium exteriors, developments, and wide-site context.</p>
+            <span class="service-tap">Coming soon</span>
+          </div>
+        </div>
+        <!-- Cinematic -->
+        <div class="service-card paper-panel" style="text-align:left;">
+          <div class="service-img">
+            <img src="https://images.pexels.com/photos/32025967/pexels-photo-32025967.jpeg?cs=srgb&dl=pexels-cmoon-32025967.jpg&fm=jpg&w=700" alt="Cinematic tours" />
+            <div class="service-img-overlay"></div>
+            <div class="service-img-top">
+              <span class="service-badge-soon">Coming Soon</span>
+              <div class="service-cam-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 8h3l1.5-2h5L16 8h3a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Cinematic Tours</h3>
+            <p class="service-desc">Motion-led property storytelling for premium walkthrough presentation.</p>
+            <span class="service-tap">Coming soon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRICING ── -->
+  <section class="section" style="background: rgba(244,249,253,0.6);">
+    <div class="container" style="text-align:center;">
+      <p class="section-label">Pricing</p>
+      <h2 class="section-heading">One live tier.<br/>Clear from the start.</h2>
+      <p class="section-copy">No package maze. One clean starting place.</p>
+      <div class="pricing-card paper-panel" style="text-align:left;">
+        <div class="pricing-camera">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 8h3l1.5-2h5L16 8h3a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        </div>
+        <span class="pricing-tag">Live tier</span>
+        <p class="pricing-name">Real Estate Photography</p>
+        <div class="pricing-price">
+          <span class="pricing-amount">R3,000</span>
+          <span class="pricing-cadence">/shoot</span>
+        </div>
+        <ul class="pricing-features">
+          <li class="pricing-feature">
+            <svg class="check-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Premium property photography
+          </li>
+          <li class="pricing-feature">
+            <svg class="check-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Edited high-resolution image set
+          </li>
+          <li class="pricing-feature">
+            <svg class="check-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Fast turnaround workflow
+          </li>
+          <li class="pricing-feature">
+            <svg class="check-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Tracking access for shoot progress
+          </li>
+        </ul>
+        <div class="pricing-footer">
+          <p class="pricing-note">More media add-ons coming soon, but the core booking flow is live right now.</p>
+          <a href="#" class="btn-primary-lg">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PORTFOLIO ── -->
+  <section class="section">
+    <div class="container">
+      <p class="section-label">Selected work</p>
+      <h2 class="section-heading" style="max-width:36rem;">Camera-ready visuals for listings that need attention now.</h2>
+      <div class="portfolio-grid">
+        <div style="transform:rotate(-4deg)">
+          <div class="portfolio-card paper-panel">
+            <div class="portfolio-img">
+              <img src="https://images.pexels.com/photos/36394726/pexels-photo-36394726.jpeg?cs=srgb&dl=pexels-jonathanborba-36394726.jpg&fm=jpg&w=500" alt="Twilight exterior" />
+              <span class="portfolio-tag">Exterior</span>
+            </div>
+            <div class="portfolio-body">
+              <p class="portfolio-title">Twilight Exterior</p>
+              <p class="portfolio-loc">Contemporary villa exterior</p>
+            </div>
+          </div>
+        </div>
+        <div style="transform:rotate(2deg)">
+          <div class="portfolio-card paper-panel">
+            <div class="portfolio-img">
+              <img src="https://images.pexels.com/photos/18470954/pexels-photo-18470954.jpeg?cs=srgb&dl=pexels-alan-antony-279974862-18470954.jpg&fm=jpg&w=500" alt="Kitchen" />
+              <span class="portfolio-tag">Interior</span>
+            </div>
+            <div class="portfolio-body">
+              <p class="portfolio-title">Kitchen Interior</p>
+              <p class="portfolio-loc">High-end kitchen interior</p>
+            </div>
+          </div>
+        </div>
+        <div style="transform:rotate(-1deg)">
+          <div class="portfolio-card paper-panel">
+            <div class="portfolio-img">
+              <img src="https://images.pexels.com/photos/35189672/pexels-photo-35189672.jpeg?cs=srgb&dl=pexels-ranamatloob567-35189672.jpg&fm=jpg&w=500" alt="Bedroom" />
+              <span class="portfolio-tag">Lifestyle</span>
+            </div>
+            <div class="portfolio-body">
+              <p class="portfolio-title">Bedroom Suite</p>
+              <p class="portfolio-loc">Luxury bedroom suite</p>
+            </div>
+          </div>
+        </div>
+        <div style="transform:rotate(3deg)">
+          <div class="portfolio-card paper-panel">
+            <div class="portfolio-img">
+              <img src="https://images.pexels.com/photos/31589131/pexels-photo-31589131.jpeg?cs=srgb&dl=pexels-lusterpix-31589131.jpg&fm=jpg&w=500" alt="Bathroom" />
+              <span class="portfolio-tag">Detail</span>
+            </div>
+            <div class="portfolio-body">
+              <p class="portfolio-title">Spa Bathroom</p>
+              <p class="portfolio-loc">Premium bathroom detail</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">House So Nice</p>
+        <p class="footer-tagline">Premium property media delivered within 24 hours. Booking, live tracking, and delivery built for properties that need to look great fast.</p>
+        <p class="footer-copy">© 2024 House So Nice</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Contact Support</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

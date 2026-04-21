@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#35437e",
+                        "secondary-container": "#554825",
+                        "on-primary-fixed": "#241a00",
+                        "secondary-fixed-dim": "#d8c598",
+                        "on-tertiary-fixed": "#041451",
+                        "surface-container-highest": "#353534",
+                        "outline": "#99907e",
+                        "surface": "#131313",
+                        "surface-dim": "#131313",
+                        "background": "#131313",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#3b2f0e",
+                        "secondary": "#d8c598",
+                        "on-secondary-fixed-variant": "#524523",
+                        "surface-variant": "#353534",
+                        "on-primary-fixed-variant": "#584400",
+                        "on-surface": "#e5e2e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "tertiary-fixed": "#dde1ff",
+                        "on-secondary-fixed": "#241a00",
+                        "error-container": "#93000a",
+                        "outline-variant": "#4d4637",
+                        "on-primary-container": "#503d00",
+                        "primary": "#e6c364",
+                        "primary-fixed": "#ffe08f",
+                        "on-background": "#e5e2e1",
+                        "tertiary-container": "#9ba8eb",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed-dim": "#e6c364",
+                        "surface-bright": "#3a3939",
+                        "on-error": "#690005",
+                        "surface-tint": "#e6c364",
+                        "secondary-fixed": "#f5e1b2",
+                        "on-primary": "#3d2e00",
+                        "on-tertiary-container": "#2e3b77",
+                        "surface-container": "#201f1f",
+                        "inverse-on-surface": "#313030",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-container": "#c9b78b",
+                        "on-surface-variant": "#d0c5b2",
+                        "tertiary-fixed-dim": "#b9c3ff",
+                        "tertiary": "#b9c4ff",
+                        "primary-container": "#c9a84c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            background: rgba(25, 25, 25, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #e6c364 0%, #c9a84c 100%);
+        }
+        .ghost-border {
+            border: 1px solid rgba(230, 195, 100, 0.2);
+        }
+        input:focus {
+            outline: none !important;
+            border-bottom: 2px solid #e6c364 !important;
+            box-shadow: none !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-neutral-900/70 backdrop-blur-xl">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-black tracking-[-0.02em] text-[#E5E2E1] font-headline uppercase">
+                24HR SHOOTS
+            </div>
+<div class="hidden md:flex space-x-8 items-center">
+<a class="text-[#E5E2E1]/70 hover:text-[#E6C364] transition-colors font-bold tracking-tight text-sm uppercase" href="#">Portfolio</a>
+<a class="text-[#E5E2E1]/70 hover:text-[#E6C364] transition-colors font-bold tracking-tight text-sm uppercase" href="#">Pricing</a>
+<a class="text-[#E5E2E1]/70 hover:text-[#E6C364] transition-colors font-bold tracking-tight text-sm uppercase" href="#">How It Works</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#E5E2E1]/70 hover:text-[#E6C364] text-xs font-bold tracking-widest transition-colors uppercase">DASHBOARD</button>
+<button class="gold-gradient text-on-primary px-6 py-2 text-xs font-bold tracking-widest rounded-lg hover:scale-95 duration-200 ease-in-out uppercase">BOOK NOW</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-24 px-6 max-w-4xl mx-auto">
+<!-- Progress Header -->
+<div class="mb-16">
+<div class="flex justify-between mb-4">
+<span class="text-primary font-bold tracking-widest text-[10px] uppercase">STEP 02 OF 04</span>
+<span class="text-on-surface-variant font-light text-[10px] uppercase tracking-widest">PROPERTY DETAILS</span>
+</div>
+<div class="h-[2px] w-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary w-1/2 transition-all duration-500"></div>
+</div>
+</div>
+<!-- Hero Context -->
+<header class="mb-12">
+<h1 class="text-5xl md:text-6xl font-bold tracking-tighter text-on-surface mb-4">Architectural <br/><span class="text-primary">Precision.</span></h1>
+<p class="text-on-surface-variant font-light text-lg max-w-xl">Every detail matters. Tell us about the space we are capturing to ensure the perfect lens and lighting setup.</p>
+</header>
+<!-- Booking Form Container -->
+<div class="space-y-16">
+<!-- Step Section: Client Info (Suppressed visualization for current focus) -->
+<section class="opacity-30 pointer-events-none grayscale">
+<div class="flex items-center gap-4 mb-8">
+<span class="text-xs font-bold tracking-tighter bg-surface-container-highest px-3 py-1 text-on-surface-variant">01</span>
+<h2 class="text-xl font-bold tracking-tight">Client Information</h2>
+</div>
+</section>
+<!-- Active Step: Property Details -->
+<section class="relative">
+<div class="flex items-center gap-4 mb-8">
+<span class="text-xs font-bold tracking-tighter bg-primary text-on-primary px-3 py-1">02</span>
+<h2 class="text-xl font-bold tracking-tight uppercase tracking-widest">Property Details</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+<!-- Input Block -->
+<div class="col-span-2">
+<label class="block text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2">Property Address</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-4 text-on-surface placeholder:text-on-surface-variant/30 text-lg transition-all" placeholder="123 Signature Ave, Mayfair" type="text"/>
+</div>
+<!-- Selection Chips -->
+<div class="col-span-2 md:col-span-1">
+<label class="block text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-4">Property Type</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-6 py-2 rounded-full text-xs font-bold tracking-widest bg-primary text-on-primary uppercase transition-all">Residential</button>
+<button class="px-6 py-2 rounded-full text-xs font-bold tracking-widest bg-surface-container-highest text-on-surface-variant hover:bg-surface-container-high transition-all uppercase">Commercial</button>
+<button class="px-6 py-2 rounded-full text-xs font-bold tracking-widest bg-surface-container-highest text-on-surface-variant hover:bg-surface-container-high transition-all uppercase">Industrial</button>
+</div>
+</div>
+<!-- Number Inputs -->
+<div class="col-span-1">
+<label class="block text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2">Total Bedrooms</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-4 text-on-surface placeholder:text-on-surface-variant/30 text-lg" placeholder="4" type="number"/>
+</div>
+<div class="col-span-1">
+<label class="block text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2">Total Bathrooms</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-4 text-on-surface placeholder:text-on-surface-variant/30 text-lg" placeholder="3" type="number"/>
+</div>
+<div class="col-span-1">
+<label class="block text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-2">Square Footage (EST)</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-4 text-on-surface placeholder:text-on-surface-variant/30 text-lg" placeholder="2,400 sq ft" type="text"/>
+</div>
+<div class="col-span-1 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg ghost-border flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">park</span>
+</div>
+<div>
+<label class="block text-[10px] font-bold tracking-[0.2em] text-on-surface-variant uppercase">Includes Garden</label>
+<button class="text-xs font-bold tracking-widest text-primary uppercase mt-1">YES / NO</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Step Section: Shoot Readiness -->
+<section class="opacity-50">
+<div class="flex items-center gap-4 mb-8">
+<span class="text-xs font-bold tracking-tighter bg-surface-container-low text-on-surface-variant px-3 py-1">03</span>
+<h2 class="text-xl font-bold tracking-tight text-on-surface-variant/50 uppercase tracking-widest">Shoot Readiness</h2>
+</div>
+<!-- Preview Image for visual interest -->
+<div class="w-full aspect-video bg-surface-container-lowest rounded-lg overflow-hidden ghost-border relative">
+<img alt="high-end minimalist kitchen" class="w-full h-full object-cover opacity-20 grayscale" data-alt="ultra-modern luxury kitchen with dark marble island and gold faucets in dramatic soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgD94ZbR7c9_s6l6iIYY0Nmf3oWW-aZBfqDbiHoYYrM9ayc70fREshQEzzdYOX8Hmzwy5neuMfAzY_Tv6SgiznSbDrvfvocYmFPZ6YX9sMnlPrdN2CpgRiIc8aHlt7Yx_N7SXz6YtU9ySmWqmRHQjBBTku06sQI5_JzSlTwz65Y8EITmskbZM1IyIqwar6DFakoq9yhn76H3Xr3LN3tl_pgbqI8daGiX4K2zH5Tq27uwSEhwN9f65aBUrX33-KuR4I7kmMDhi8XQ"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-[10px] font-bold tracking-[0.4em] text-on-surface-variant uppercase">Previewing Environment...</span>
+</div>
+</div>
+</section>
+<!-- Navigation Buttons -->
+<div class="flex justify-between items-center pt-8">
+<button class="text-on-surface-variant/50 hover:text-on-surface text-xs font-bold tracking-[0.2em] uppercase transition-colors">Back to Client Info</button>
+<button class="gold-gradient px-12 py-5 text-on-primary font-bold tracking-[0.2em] rounded-lg shadow-2xl hover:scale-[0.98] transition-transform uppercase flex items-center gap-3">
+                    Next Step
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer Component -->
+<footer class="bg-[#0E0E0E] w-full py-12 px-8">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 max-w-7xl mx-auto">
+<div class="text-lg font-bold text-[#E5E2E1] uppercase tracking-[0.1em]">
+                24HR SHOOTS
+            </div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-[#E5E2E1]/50 hover:text-[#E6C364] transition-all font-light body-md tracking-wide" href="#">Portfolio</a>
+<a class="text-[#E5E2E1]/50 hover:text-[#E6C364] transition-all font-light body-md tracking-wide" href="#">Pricing</a>
+<a class="text-[#E5E2E1]/50 hover:text-[#E6C364] transition-all font-light body-md tracking-wide" href="#">Privacy Policy</a>
+<a class="text-[#E5E2E1]/50 hover:text-[#E6C364] transition-all font-light body-md tracking-wide" href="#">Contact Support</a>
+</div>
+<div class="text-[#C9A84C] font-light text-[10px] tracking-widest uppercase">
+                © 2024 24HR SHOOTS. ARCHITECTURAL PRECISION DELIVERED.
+            </div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,11 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/auth/page": "/auth",
+  "/booking/page": "/booking",
+  "/dashboard/page": "/dashboard",
+  "/how-it-works/page": "/how-it-works",
+  "/page": "/",
+  "/portfolio/page": "/portfolio",
+  "/tracking/page": "/tracking"
+}

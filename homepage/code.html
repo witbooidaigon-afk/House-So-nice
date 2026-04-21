@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#35437e",
+                        "secondary-container": "#554825",
+                        "on-primary-fixed": "#241a00",
+                        "secondary-fixed-dim": "#d8c598",
+                        "on-tertiary-fixed": "#041451",
+                        "surface-container-highest": "#353534",
+                        "outline": "#99907e",
+                        "surface": "#131313",
+                        "surface-dim": "#131313",
+                        "background": "#131313",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#3b2f0e",
+                        "secondary": "#d8c598",
+                        "on-secondary-fixed-variant": "#524523",
+                        "surface-variant": "#353534",
+                        "on-primary-fixed-variant": "#584400",
+                        "on-surface": "#e5e2e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "tertiary-fixed": "#dde1ff",
+                        "on-secondary-fixed": "#241a00",
+                        "error-container": "#93000a",
+                        "outline-variant": "#4d4637",
+                        "on-primary-container": "#503d00",
+                        "primary": "#e6c364",
+                        "primary-fixed": "#ffe08f",
+                        "on-background": "#e5e2e1",
+                        "tertiary-container": "#9ba8eb",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed-dim": "#e6c364",
+                        "surface-bright": "#3a3939",
+                        "on-error": "#690005",
+                        "surface-tint": "#e6c364",
+                        "secondary-fixed": "#f5e1b2",
+                        "on-primary": "#3d2e00",
+                        "on-tertiary-container": "#2e3b77",
+                        "surface-container": "#201f1f",
+                        "inverse-on-surface": "#313030",
+                        "inverse-primary": "#755b00",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary": "#1e2b66",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-container": "#c9b78b",
+                        "on-surface-variant": "#d0c5b2",
+                        "tertiary-fixed-dim": "#b9c3ff",
+                        "tertiary": "#b9c4ff",
+                        "primary-container": "#c9a84c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #e6c364 0%, #c9a84c 100%);
+        }
+        .ghost-border {
+            border: 1px solid rgba(230, 195, 100, 0.2);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(230, 195, 100, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-neutral-900/70 backdrop-blur-xl">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<span class="text-xl font-black tracking-[-0.02em] text-[#E5E2E1]">24HR SHOOTS</span>
+<div class="hidden md:flex items-center space-gap-8 gap-8">
+<a class="font-['Inter'] font-bold tracking-tight text-[#E5E2E1]/70 hover:text-[#E6C364] transition-colors" href="#">Portfolio</a>
+<a class="font-['Inter'] font-bold tracking-tight text-[#E5E2E1]/70 hover:text-[#E6C364] transition-colors" href="#">Pricing</a>
+<a class="font-['Inter'] font-bold tracking-tight text-[#E5E2E1]/70 hover:text-[#E6C364] transition-colors" href="#">How It Works</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block font-['Inter'] font-bold tracking-tight text-[#E5E2E1]/70 hover:text-[#E6C364] transition-colors px-4 py-2">DASHBOARD</button>
+<button class="gold-gradient text-on-primary font-bold px-8 py-2 rounded-lg hover:scale-95 duration-200 ease-in-out">BOOK NOW</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-background/60 to-background z-10"></div>
+<img class="w-full h-full object-cover grayscale-[0.2]" data-alt="Ultra-modern luxury architectural interior with expansive glass walls, warm ambient lighting at twilight, and clean geometric lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt6bkRgCW_rFFeKm90QeH416mlJZ2GkStNR1t_WaC5NuICpYMNdhVG79idgWX41u20dj9WtqG7pgKI8V7n5jiWr1Zw91iRZw0eJp78muqXXoKWcfY7iQ7RY2vC2B4Qw097V73hr0ZBgv05mNoKWTk_HhWp7m3zEAOqj3hMU2CUwsQOB60v9al7qdT8FNfpEZB2WeRl2JMzb_L_YmGp4GowOVQjMW2dr-yrHqqIrAa4uNNk1BkzUcFyj2uQxlK6YTUek93O99wCZg"/>
+</div>
+<div class="relative z-20 text-center px-4 max-w-5xl">
+<span class="label-md uppercase tracking-[0.3em] text-primary mb-6 block font-light">Precision • Speed • Quality</span>
+<h1 class="text-5xl md:text-8xl font-black tracking-tight mb-8 leading-[0.9] text-[#E5E2E1]">
+                BOOK TODAY.<br/>
+                SHOOT TODAY.<br/>
+<span class="text-primary text-glow">DELIVERED TOMORROW.</span>
+</h1>
+<div class="flex flex-col md:flex-row items-center justify-center gap-6 mt-12">
+<button class="gold-gradient text-on-primary font-bold px-12 py-4 rounded-lg text-lg tracking-tight hover:scale-95 duration-200 ease-in-out w-full md:w-auto">
+                    BOOK A SHOOT
+                </button>
+<button class="ghost-border text-primary font-bold px-12 py-4 rounded-lg text-lg tracking-tight hover:bg-primary/10 transition-all w-full md:w-auto">
+                    VIEW PORTFOLIO
+                </button>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+<span class="material-symbols-outlined text-3xl">expand_more</span>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="py-32 px-8 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto">
+<div class="mb-24 flex flex-col md:flex-row justify-between items-end gap-6">
+<div>
+<h2 class="text-4xl md:text-6xl font-bold tracking-tighter mb-4">THE WORKFLOW</h2>
+<p class="text-on-surface-variant max-w-md font-light text-lg">We've eliminated the friction in architectural media. From booking to delivery in under 24 hours.</p>
+</div>
+<span class="text-primary-container font-black text-8xl opacity-10 hidden md:block">01-02-03</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="group">
+<div class="surface-container-high p-8 mb-8 ghost-border transition-all group-hover:border-primary/50 aspect-square flex flex-col justify-between">
+<span class="text-primary text-5xl font-black">1.</span>
+<div>
+<span class="material-symbols-outlined text-4xl mb-4 text-primary">calendar_month</span>
+<h3 class="text-2xl font-bold mb-2">BOOK</h3>
+<p class="text-on-surface-variant font-light">Secure your slot instantly through our dashboard. Any time, any place.</p>
+</div>
+</div>
+</div>
+<div class="group">
+<div class="surface-container-high p-8 mb-8 ghost-border transition-all group-hover:border-primary/50 aspect-square flex flex-col justify-between">
+<span class="text-primary text-5xl font-black">2.</span>
+<div>
+<span class="material-symbols-outlined text-4xl mb-4 text-primary">photo_camera</span>
+<h3 class="text-2xl font-bold mb-2">WE SHOOT</h3>
+<p class="text-on-surface-variant font-light">Pro photographers arrive on-site with industry-leading gear within hours.</p>
+</div>
+</div>
+</div>
+<div class="group">
+<div class="surface-container-high p-8 mb-8 ghost-border transition-all group-hover:border-primary/50 aspect-square flex flex-col justify-between">
+<span class="text-primary text-5xl font-black">3.</span>
+<div>
+<span class="material-symbols-outlined text-4xl mb-4 text-primary">cloud_download</span>
+<h3 class="text-2xl font-bold mb-2">YOU RECEIVE</h3>
+<p class="text-on-surface-variant font-light">Color-graded, high-resolution assets delivered to your inbox the next morning.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section (Bento Grid Style) -->
+<section class="py-32 px-8">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-center text-4xl md:text-6xl font-bold mb-24 tracking-tighter">OUR CAPABILITIES</h2>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-[300px]">
+<!-- Main Service -->
+<div class="md:col-span-8 md:row-span-2 relative overflow-hidden group">
+<div class="absolute inset-0 bg-black/40 z-10 transition-opacity group-hover:bg-black/20"></div>
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Exquisite living room with high ceilings, minimalist furniture, and large windows showcasing a perfectly manicured lawn." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcvGoc1hccZ6Ub05XIJL2aQQj9HJzetkZ9pClPuxmtwmmjesqCxzcYRRtMtJpj-1Xotbrx1iJxYvyTAUqA3_Zr5iYX44S9_UTOjhUaBtlk0JJQvTs_fzOhsM6tyLpMJB-QWF6DBXZYsWtFvfIc5lHDGCVicAACdPUdoQGcKEpurGJgAr40Wzymy2kQMvuDIr8bquAPjQo1meIblwo7fqegxJOpa_6tS2qhWlw8FVIaSGwCF4VZS4zol4KepEnrfi59lkN_uj7saQ"/>
+<div class="absolute bottom-0 left-0 p-12 z-20">
+<div class="flex items-center gap-3 mb-4">
+<span class="px-3 py-1 bg-primary text-on-primary text-[10px] font-bold tracking-widest rounded-full uppercase">LIVE</span>
+</div>
+<h3 class="text-4xl font-bold text-white mb-2">Real Estate Photography</h3>
+<p class="text-white/80 font-light max-w-sm">Wide-angle, HDR-processed architectural shots that command attention.</p>
+</div>
+</div>
+<!-- Coming Soon 1 -->
+<div class="md:col-span-4 relative overflow-hidden group bg-surface-container">
+<div class="absolute inset-0 bg-black/60 z-10 flex flex-col justify-center items-center">
+<span class="px-3 py-1 border border-primary/40 text-primary text-[10px] font-bold tracking-widest rounded-full uppercase mb-4">COMING SOON</span>
+<h3 class="text-2xl font-bold text-white">Drone Media</h3>
+</div>
+<img class="absolute inset-0 w-full h-full object-cover opacity-30 grayscale" data-alt="Aerial drone photography of a contemporary coastal mansion at dusk with illuminated pool area." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ4dF8_zN6IRC-NtMWC_BqPxFxf5lL_8kycY0HPFcx13cA1Nmqf0ZHCAtftHW7BvFDmD1-lCtUTFlEiHVITVH_T8fEfVABp_DWOZRO6TBAF7JQhqL66qrfo5UvJLoD6aWZX1V3z4CpB5KfQNS0Y2BqWT1jzFdRp3s0sbYQhMemXsDpb7LVCccwF0hNIquKQ7nrT2K1iZZrsZMCNyfbG9I05e3bmXxzQlqHtit5E55Y13X2I336K2cxhBAunD4WngyjCPqGI2JJtQ"/>
+</div>
+<!-- Coming Soon 2 -->
+<div class="md:col-span-4 relative overflow-hidden group bg-surface-container">
+<div class="absolute inset-0 bg-black/60 z-10 flex flex-col justify-center items-center">
+<span class="px-3 py-1 border border-primary/40 text-primary text-[10px] font-bold tracking-widest rounded-full uppercase mb-4">COMING SOON</span>
+<h3 class="text-2xl font-bold text-white">Cinematic Tours</h3>
+</div>
+<img class="absolute inset-0 w-full h-full object-cover opacity-30 grayscale" data-alt="Professional videography rig capturing smooth motion shots of a luxury designer kitchen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKOPmBwYTiJRA6MDvYLb9wcg9IH4jzmM_sF0vfHnLrRnH_EidyrA-0DRZg3N-araW2p6r6gzOyRCEvM_FO2_cxnwHdAZiphJJd9oOMwqQ7bZ5uWO61yY4QYsnFD8d4lWly1B0g1v-tbCWgpSDAVoS1T0aVI8qHXFnrWuR5fQvznZdK8d8AHyNy5FpInWzKEQHSBFDJXM5XVLPFsUk9xNtFoqHCzZVhUxRU1zS9aI-qyRmAY6q6iNmO4jNdK7K3hqDE52sUZVVHUg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Gallery -->
+<section class="py-32 px-8 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="flex items-center justify-between mb-16">
+<h2 class="text-4xl font-bold tracking-tight">SELECTED WORKS</h2>
+<div class="flex gap-4">
+<button class="ghost-border p-4 hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="ghost-border p-4 hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="relative aspect-[3/4] overflow-hidden ghost-border">
+<img class="w-full h-full object-cover grayscale-[0.5] hover:grayscale-0 transition-all duration-500" data-alt="Exterior shot of a modern glass and concrete villa in Cape Town with a dramatic swimming pool reflecting the sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDehRNWECaDX_Pj6wRqxKnKluG1aDtYAFHO13TZSZpOpbz97fpnHCv9wgSAW5hRg6BqGhGwd9TcgZeZqoW7SJuotwE5WIvMua8XmCy_mkxvbQmr858GlI2AeCTas0qQCc-z1ToXtAHws3xTbJJkM788VvlNTHfbxC465tik1GKAe0COsVgK-n7uJUdxqQwCKccnWNtOQ9GP_8xJz0EXuEgFeN5XpbItFa_KwQFMXJ5PjO_M7clXVyMsW5Z4NqT3nWe_V983PFojtw"/>
+</div>
+<div class="relative aspect-[3/4] overflow-hidden ghost-border">
+<img class="w-full h-full object-cover grayscale-[0.5] hover:grayscale-0 transition-all duration-500" data-alt="Ultra-sleek modern kitchen with black marble islands and minimalist gold accents, professionally lit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRsoXwM5fGsvmBXeL7sgB1ZTLnIL75wRQ7AkpVMwIdIf6Qjt-PoBt9ILusQj6sKwogT20p_JkLLCrI3jMKjeFU7v5yT286M7OG7kfGGXfAwfwLphs6orZjlMFAgyHWWzNk8nlLsoSMz0z_Zp07R8US1kl66AQ2mh-im3bF7jNUiDDmKn0mYGgNiMIRnyJQmFVzwpVXqreOO7VbEhIMWWz9bbgCU2ywj5fnV_T-aQAvZKljFLfZ44lpf-VBlVK_WDH-lvzPmGG5Ug"/>
+</div>
+<div class="relative aspect-[3/4] overflow-hidden ghost-border">
+<img class="w-full h-full object-cover grayscale-[0.5] hover:grayscale-0 transition-all duration-500" data-alt="Cozy but luxurious bedroom with floor-to-ceiling windows, soft textures, and moody evening lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbnBjAjg2eO_a1UqoULNtMdxIlR49PZd1ZnOQrANnF73A4Fy-HF3INb7t21yLLEbWMBXQUJQQGPPtKlvdM_hZJ6oi_QkO3ZDiWJbqYNMLMQ0duHC1GnVCMz1NPLc8dCO3eiD18_JPeEiZq00IVm1Q-PHdshE81PtNYMkcz1kMbEJC6xUhA8XI2yQ6pvx5UOgDj2wjfJ-Y-2ak7iUXSUT-WMAHI4OgNhQfl6iUccLiBH-N3H6OyWNKIGVqcNs2a3NzlHBdPIlunnA"/>
+</div>
+<div class="relative aspect-[3/4] overflow-hidden ghost-border">
+<img class="w-full h-full object-cover grayscale-[0.5] hover:grayscale-0 transition-all duration-500" data-alt="Spacious contemporary bathroom with a freestanding tub and panoramic views of a lush forest." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNGwBtqdNocXM49jjSJ4v2jVYhRGQ2tt0bfDgbkTDdPB-jINT_4kiN3StymTdSZ1pbVj07mLHQvGxpcvcq96HXQ_13XqpM7F6ApDmyxmpbzWQP8FDXapa8MKEFN1Y8fweA8-Aq3jYmzI5ruMqrri1LVceaHy49sQ0-EO0elY0UoYZvYCNib_i857HyUaupIGKOfgvC9A2ngR2cHRH9aPhGFDEQV89vjqTeiL0Fn5QoVvVc_0Jkc4vkV1iX5pPOCWYzr22qwM78uQ"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-32 px-8">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-24">
+<h2 class="text-4xl md:text-6xl font-bold tracking-tighter mb-4">TRANSPARENT PRICING</h2>
+<p class="text-on-surface-variant font-light text-lg">Premium results with no hidden architectural premiums.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+<!-- Tier 1 -->
+<div class="surface-container p-10 ghost-border flex flex-col h-full">
+<span class="label-md tracking-widest text-on-surface-variant mb-4">ESSENTIAL</span>
+<div class="mb-8">
+<span class="text-4xl font-bold">R3,000</span>
+<span class="text-on-surface-variant text-sm">/shoot</span>
+</div>
+<ul class="space-y-4 mb-12 flex-grow font-light text-on-surface/80">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> 15 High-Res Images</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> Professional Retouching</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> 24hr Delivery</li>
+</ul>
+<button class="w-full py-4 border border-outline-variant hover:border-primary hover:text-primary transition-all font-bold">SELECT PLAN</button>
+</div>
+<!-- Tier 2 (Featured) -->
+<div class="surface-container-high p-12 border-2 border-primary relative flex flex-col h-[110%] z-10">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-1 text-[10px] font-black tracking-widest">MOST POPULAR</div>
+<span class="label-md tracking-widest text-primary mb-4">PROFESSIONAL</span>
+<div class="mb-8">
+<span class="text-6xl font-bold">R5,500</span>
+<span class="text-on-surface-variant text-sm">/shoot</span>
+</div>
+<ul class="space-y-6 mb-12 flex-grow font-light text-on-surface">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check</span> 30 High-Res Images</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check</span> Sky Replacement Included</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check</span> Twilight &amp; Day Shots</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check</span> Priority Editing</li>
+</ul>
+<button class="w-full py-5 gold-gradient text-on-primary font-bold shadow-lg shadow-primary/20">BOOK NOW</button>
+</div>
+<!-- Tier 3 -->
+<div class="surface-container p-10 ghost-border flex flex-col h-full">
+<span class="label-md tracking-widest text-on-surface-variant mb-4">EXECUTIVE</span>
+<div class="mb-8">
+<span class="text-4xl font-bold">R9,000</span>
+<span class="text-on-surface-variant text-sm">/shoot</span>
+</div>
+<ul class="space-y-4 mb-12 flex-grow font-light text-on-surface/80">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> 50+ High-Res Images</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> Full Property Video</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> Social Media Teasers</li>
+</ul>
+<button class="w-full py-4 border border-outline-variant hover:border-primary hover:text-primary transition-all font-bold">CONTACT SALES</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#0E0E0E] w-full py-12 px-8">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 max-w-7xl mx-auto">
+<div class="flex flex-col gap-2">
+<span class="text-lg font-bold text-[#E5E2E1] uppercase tracking-[0.1em]">24HR SHOOTS</span>
+<span class="font-['Inter'] font-light body-md tracking-wide text-[#E5E2E1]/50">© 2024 24HR SHOOTS. ARCHITECTURAL PRECISION DELIVERED.</span>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-['Inter'] font-light body-md tracking-wide text-[#E5E2E1]/50 hover:text-[#E6C364] transition-all opacity-80 hover:opacity-100" href="#">Portfolio</a>
+<a class="font-['Inter'] font-light body-md tracking-wide text-[#E5E2E1]/50 hover:text-[#E6C364] transition-all opacity-80 hover:opacity-100" href="#">Pricing</a>
+<a class="font-['Inter'] font-light body-md tracking-wide text-[#E5E2E1]/50 hover:text-[#E6C364] transition-all opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-['Inter'] font-light body-md tracking-wide text-[#E5E2E1]/50 hover:text-[#E6C364] transition-all opacity-80 hover:opacity-100" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</body></html>

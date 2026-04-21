@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(120, 225, 255, 0.2), transparent 28%),
+    linear-gradient(180deg, #ffffff 0%, #f8fcff 55%, #f3f9fd 100%);
+  color: #082033;
+}
+
+::selection {
+  background: rgba(0, 191, 255, 0.32);
+  color: #082033;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(0, 191, 255, 0.7);
+  outline-offset: 3px;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #48d6ff 0%, #00bfff 55%, #0094d1 100%);
+}
+
+.ghost-border {
+  border: 1px solid rgba(0, 191, 255, 0.22);
+}
+
+.text-glow {
+  text-shadow: 0 0 22px rgba(0, 191, 255, 0.24);
+}
+
+.quiet-grid {
+  background-image:
+    linear-gradient(rgba(0, 191, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 191, 255, 0.045) 1px, transparent 1px);
+  background-position: center center;
+  background-size: 72px 72px;
+}
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+.paper-panel {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(0, 191, 255, 0.16);
+  box-shadow: 0 24px 70px rgba(18, 74, 116, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.camera-pulse {
+  animation: camera-pulse 2.8s ease-in-out infinite;
+}
+
+.float-card {
+  animation: float-card 8s ease-in-out infinite;
+}
+
+.float-card-delayed {
+  animation: float-card 8s ease-in-out 1.5s infinite;
+}
+
+.fade-up {
+  animation: fade-up 0.8s ease forwards;
+}
+
+.fade-up-delayed {
+  animation: fade-up 0.8s ease 0.16s forwards;
+  animation-fill-mode: both;
+}
+
+.doodle-drift {
+  animation: doodle-drift 10s ease-in-out infinite;
+}
+
+@keyframes float-card {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes camera-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 191, 255, 0.2);
+  }
+
+  60% {
+    box-shadow: 0 0 0 16px rgba(0, 191, 255, 0);
+  }
+}
+
+@keyframes doodle-drift {
+  0%,
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: rotate(3deg) translate3d(0, -10px, 0);
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-headline;
+  }
+}
