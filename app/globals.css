@@ -163,3 +163,287 @@ section[id] {
     @apply font-headline;
   }
 }
+
+/* ─── Scroll reveal ──────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ─── Hero entrance choreography ─────────────────────────────────────────── */
+@keyframes hero-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-right {
+  from {
+    opacity: 0;
+    transform: translate3d(44px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: hero-up 0.7s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+.hero-enter-right {
+  animation: hero-right 0.7s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+/* ─── Service modal transition ───────────────────────────────────────────── */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translate3d(0, 20px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modal-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.96) translate3d(0, 12px, 0);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdrop-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.modal-open {
+  animation: modal-in 0.3s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+.modal-close {
+  animation: modal-out 0.22s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+
+.backdrop-open {
+  animation: backdrop-in 0.25s ease both;
+}
+
+.backdrop-close {
+  animation: backdrop-out 0.22s ease both;
+}
+
+/* ─── Portfolio slide transition ─────────────────────────────────────────── */
+@keyframes portfolio-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.portfolio-item-enter {
+  animation: portfolio-fade 0.45s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+/* ─── Modal bullet stagger ───────────────────────────────────────────────── */
+@keyframes modal-item-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.modal-item-enter {
+  animation: modal-item-in 0.35s cubic-bezier(0.25, 1, 0.5, 1) both;
+  animation-delay: var(--modal-item-delay, 0ms);
+}
+
+/* ─── Pricing price entrance ─────────────────────────────────────────────── */
+@keyframes price-pop {
+  from {
+    transform: scale(0.88) translate3d(0, 16px, 0);
+  }
+
+  to {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.reveal.is-visible .price-reveal {
+  animation: price-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 60ms;
+}
+
+/* ─── Check icon pop ─────────────────────────────────────────────────────── */
+@keyframes check-pop {
+  0% {
+    transform: scale(0) rotate(-12deg);
+  }
+
+  65% {
+    transform: scale(1.25) rotate(5deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.reveal.is-visible .check-icon {
+  animation: check-pop 0.4s cubic-bezier(0.25, 1, 0.5, 1) both;
+  animation-delay: var(--check-delay, 220ms);
+}
+
+/* ─── Workflow step connector ─────────────────────────────────────────────── */
+.workflow-connector-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.85s cubic-bezier(0.25, 1, 0.5, 1) 0.2s;
+}
+
+.reveal.is-visible .workflow-connector-line {
+  transform: scaleX(1);
+}
+
+/* ─── Capability "tap" hint pulse ────────────────────────────────────────── */
+@keyframes hint-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.hint-pulse {
+  animation: hint-pulse 2.8s ease-in-out infinite;
+}
+
+/* ─── Chip selection pop ─────────────────────────────────────────────────── */
+@keyframes chip-select {
+  0% {
+    transform: scale(1);
+  }
+
+  38% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.chip-pop {
+  animation: chip-select 0.25s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-enter,
+  .hero-enter-right,
+  .portfolio-item-enter,
+  .chip-pop {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .modal-open,
+  .modal-close,
+  .backdrop-open,
+  .backdrop-close {
+    animation: none;
+  }
+
+  .doodle-drift,
+  .float-card,
+  .float-card-delayed,
+  .camera-pulse {
+    animation: none;
+  }
+
+  .modal-item-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal.is-visible .price-reveal,
+  .reveal.is-visible .check-icon {
+    animation: none;
+  }
+
+  .workflow-connector-line,
+  .reveal.is-visible .workflow-connector-line {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .hint-pulse {
+    animation: none;
+    opacity: 1;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

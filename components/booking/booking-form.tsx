@@ -51,10 +51,67 @@ function getStepReady(step: number, form: BookingFormData) {
   }
 }
 
+function getBookingTimingPreference(form: BookingFormData) {
+  return [form.bookingTiming, form.preferredDate, form.preferredWindow].filter(Boolean).join(" · ");
+}
+
+function getBookingNotes(form: BookingFormData) {
+  const lines = [
+    `Area / Suburb: ${form.propertyArea || "Not supplied"}`,
+    `Urgency: ${form.urgency}`,
+    `Primary phone: ${form.phone || "Not supplied"}`,
+    `Agency / Brand: ${form.agency || "Not supplied"}`,
+    `Bedrooms / Bathrooms: ${form.bedrooms || "?"} / ${form.bathrooms || "?"}`,
+    `Square Footage: ${form.squareFootage || "Not supplied"}`,
+    `Occupancy: ${form.occupancy}`,
+    `Preferred Contact Method: ${form.preferredContactMethod}`,
+    `On-site Contact: ${form.onsiteContact || "Not supplied"}`,
+    `Book on behalf of client: ${form.bookForClient ? "Yes" : "No"}`,
+    form.clientNameOnBehalf ? `Client Name (On Behalf): ${form.clientNameOnBehalf}` : "",
+    form.additionalRecipients ? `Additional Recipients: ${form.additionalRecipients}` : "",
+    form.accessNotes ? `Access Notes: ${form.accessNotes}` : "",
+    form.securityInstructions ? `Security Instructions: ${form.securityInstructions}` : "",
+    form.petWarnings ? `Pet Warnings: ${form.petWarnings}` : "",
+    form.priorityRooms ? `Priority Rooms: ${form.priorityRooms}` : "",
+    form.areasToAvoid ? `Areas To Avoid: ${form.areasToAvoid}` : "",
+    form.requirements ? `Requirements: ${form.requirements}` : "",
+  ].filter(Boolean);
+
+  return lines.join("\n");
+}
+
+async function submitBookingRequest(form: BookingFormData) {
+  const response = await fetch("/api/bookings", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      property_address: form.propertyAddress.trim(),
+      property_type: form.propertyType,
+      timing_preference: getBookingTimingPreference(form),
+      client_name:
+        form.bookForClient && form.clientNameOnBehalf
+          ? `${form.clientName.trim()} (booking for ${form.clientNameOnBehalf.trim()})`
+          : form.clientName.trim(),
+      client_email: form.email.trim(),
+      add_ons: form.addOns,
+      notes: getBookingNotes(form),
+    }),
+  });
+
+  if (!response.ok) {
+    const payload = (await response.json().catch(() => null)) as { error?: string } | null;
+    throw new Error(payload?.error || "Unable to submit the booking right now.");
+  }
+}
+
 export function BookingForm() {
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState<BookingFormData>(initialBookingData);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const startingPrice = pricingTiers[0].price;
   const turnaroundLabel = useMemo(() => getTurnaroundLabel(form.urgency), [form.urgency]);
@@ -94,6 +151,20 @@ export function BookingForm() {
 
   const previousStep = () => {
     setStep((current) => Math.max(current - 1, 0));
+  };
+
+  const handleSubmit = async () => {
+    setSubmitError(null);
+    setSubmitting(true);
+
+    try {
+      await submitBookingRequest(form);
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Unable to submit the booking.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -163,14 +234,14 @@ export function BookingForm() {
                     <div className="grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
                       <Input
                         label="Property Address"
-                        placeholder="123 Signature Ave"
+                        placeholder="12 Main Rd, Knysna"
                         className="md:col-span-2"
                         value={form.propertyAddress}
                         onChange={(event) => updateField("propertyAddress", event.target.value)}
                       />
                       <Input
                         label="Area / Suburb"
-                        placeholder="Mayfair"
+                        placeholder="Leisure Isle, Knysna"
                         value={form.propertyArea}
                         onChange={(event) => updateField("propertyArea", event.target.value)}
                       />
@@ -479,8 +550,12 @@ export function BookingForm() {
                 ) : null}
 
                 <div className="xl:hidden">
-                  {showRecommendation ? recommendationCard : null}
-                </div>
+                {showRecommendation ? recommendationCard : null}
+              </div>
+
+                {submitError ? (
+                  <p className="text-sm font-medium text-error">{submitError}</p>
+                ) : null}
 
                 <div className="flex items-center justify-between gap-4 pt-4">
                   <button
@@ -493,8 +568,13 @@ export function BookingForm() {
                   </button>
 
                   {step === bookingSteps.length - 1 ? (
-                    <Button size="lg" onClick={() => setSubmitted(true)}>
-                      Request This Shoot
+                    <Button
+                      size="lg"
+                      disabled={submitting}
+                      onClick={() => void handleSubmit()}
+                      className={submitting ? "cursor-not-allowed opacity-70" : undefined}
+                    >
+                      {submitting ? "Submitting..." : "Request This Shoot"}
                       <ArrowRightIcon className="h-4 w-4" />
                     </Button>
                   ) : (

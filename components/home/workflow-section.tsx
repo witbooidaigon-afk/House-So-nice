@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 
 import { workflowItems } from "@/data/site";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 import { ArrowDoodle, BurstDoodle } from "@/components/home/doodles";
 import { Container } from "@/components/ui/container";
@@ -22,13 +25,18 @@ const supportPoints = [
 ] as const;
 
 export function WorkflowSection() {
+  const sectionRef = useScrollReveal<HTMLElement>();
+
   return (
-    <section id="workflow" className="relative overflow-hidden py-24 sm:py-32">
+    <section ref={sectionRef} id="workflow" className="relative overflow-hidden py-24 sm:py-32">
       <BurstDoodle className="doodle-drift absolute right-[12%] top-20 hidden h-16 w-16 text-primary/70 lg:block" />
       <ArrowDoodle className="doodle-drift absolute left-12 top-32 hidden h-14 w-20 text-on-surface lg:block" />
 
       <Container className="relative z-10">
-        <div className="mx-auto max-w-3xl text-center">
+        <div
+          className="reveal mx-auto max-w-3xl text-center"
+          style={{ "--reveal-delay": "0ms" }}
+        >
           <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-primary">How it works</p>
           <h2 className="mt-4 text-4xl font-black tracking-tightest text-on-surface sm:text-5xl md:text-6xl">
             Fast to book.
@@ -41,14 +49,22 @@ export function WorkflowSection() {
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div
+          className="reveal relative mt-10 hidden md:block"
+          style={{ "--reveal-delay": "40ms" }}
+        >
+          <div className="workflow-connector-line h-px bg-primary/25" />
+        </div>
+
+        <div className="mt-14 grid grid-cols-1 gap-6 md:mt-4 md:grid-cols-3">
           {workflowItems.map((item, index) => {
             const Icon = icons[item.icon];
 
             return (
               <article
                 key={item.step}
-                className="paper-panel group p-8 transition-transform duration-300 hover:-translate-y-2"
+                className="reveal paper-panel group p-8 transition-transform duration-300 hover:-translate-y-2"
+                style={{ "--reveal-delay": `${80 + index * 120}ms` }}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-bold uppercase tracking-[0.24em] text-primary">
@@ -77,17 +93,21 @@ export function WorkflowSection() {
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {supportPoints.map((point) => (
+          {supportPoints.map((point, index) => (
             <div
               key={point}
-              className="border border-outline-variant/80 bg-white/70 px-4 py-5 text-center text-sm font-medium leading-6 text-on-surface"
+              className="reveal border border-outline-variant/80 bg-white/70 px-4 py-5 text-center text-sm font-medium leading-6 text-on-surface"
+              style={{ "--reveal-delay": `${index * 55}ms` }}
             >
               {point}
             </div>
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div
+          className="reveal mt-12 text-center"
+          style={{ "--reveal-delay": "320ms" }}
+        >
           <Link
             href="/how-it-works"
             className="inline-flex rounded-full border border-outline-variant bg-white px-6 py-3 text-[11px] font-bold uppercase tracking-[0.24em] text-primary hover:border-primary"

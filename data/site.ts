@@ -1,5 +1,5 @@
 export const brandName = "House So Nice";
-export const brandTagline = "Premium property media delivered within 24 hours.";
+export const brandTagline = "Premium property media for Knysna and the Garden Route.";
 
 export const imageLibrary = {
   hero:
@@ -36,13 +36,13 @@ export const workflowItems = [
   {
     step: "2.",
     title: "We Shoot",
-    description: "Our team arrives, captures the property, and updates the live tracking portal.",
+    description: "Our photographer arrives on site, captures the property, and moves the shoot forward.",
     icon: "camera",
   },
   {
     step: "3.",
     title: "You Receive",
-    description: "Edited images are delivered fast, with tracking available while the job moves.",
+    description: "Edited images delivered fast. Live shoot-stage tracking arrives with the photographer app.",
     icon: "download",
   },
 ] as const;
@@ -61,21 +61,21 @@ export const workflowDetails = [
   {
     title: "We dispatch and capture",
     description:
-      "Once the booking is in, the team prepares the shoot and heads out. During the job, your tracking access lets you see what stage the property is in and how the day’s field queue is moving.",
+      "Once the booking is in, our photographer prepares and heads out. Live shoot-stage updates will flow through the tracking portal once the photographer-side app is connected — that layer is currently in development.",
     bullets: [
-      "Live shoot-stage visibility",
       "Clear status from booked to on-site to editing",
-      "Practical updates without profile-heavy account setup",
+      "Shoot-stage visibility coming via the photographer app",
+      "No heavy account setup required",
     ],
   },
   {
     title: "We edit and deliver",
     description:
-      "After the shoot, the imagery moves into post-production and delivery. The same tracking portal gives a clear sense of what is happening next so you are never left wondering where the job stands.",
+      "After the shoot wraps, imagery moves into post-production. You will be contacted directly for delivery. The tracking portal will reflect delivery status once the live system is fully connected.",
     bullets: [
       "Fast turnaround workflow",
       "Premium real-estate photography standard",
-      "Tracking-friendly delivery status for clients",
+      "Delivery status visible in the portal as tracking goes live",
     ],
   },
 ] as const;
@@ -134,39 +134,39 @@ export const serviceCards = [
 export const portfolioItems = [
   {
     title: "Twilight Exterior",
-    alt: "Modern Brazilian villa with pool at twilight.",
+    alt: "Contemporary villa with pool at twilight.",
     image: imageLibrary.hero,
-    location: "Contemporary villa exterior",
+    location: "Knysna Heads, Knysna",
   },
   {
     title: "Kitchen Interior",
     alt: "Bright premium kitchen interior with polished cabinetry.",
     image: imageLibrary.kitchen,
-    location: "High-end kitchen interior",
+    location: "Leisure Isle, Knysna",
   },
   {
     title: "Bedroom Suite",
     alt: "Warm modern bedroom with elegant lighting and wood finishes.",
     image: imageLibrary.bedroom,
-    location: "Luxury bedroom suite",
+    location: "Thesen Island, Knysna",
   },
   {
     title: "Spa Bathroom",
     alt: "Modern bathroom with freestanding tub and gold accents.",
     image: imageLibrary.bathroom,
-    location: "Premium bathroom detail",
+    location: "Belvidere, Knysna",
   },
   {
     title: "Open Plan Living",
     alt: "Open-plan kitchen and living area with premium finishes.",
     image: imageLibrary.openPlan,
-    location: "Open living and dining area",
+    location: "Sedgefield, Garden Route",
   },
   {
     title: "Executive Apartment",
     alt: "Luxury apartment interior with warm light and layered finishes.",
     image: imageLibrary.apartment,
-    location: "Executive apartment interior",
+    location: "Plettenberg Bay, Garden Route",
   },
 ] as const;
 
@@ -212,46 +212,35 @@ export const trackingMenu = [
   { label: "Need Help", href: "#", icon: "settings" },
 ] as const;
 
-export const activeShoots = [
-  {
-    project: "Reference HSN-2048",
-    title: "The Obsidian Villa",
-    location: "Beverly Hills, CA",
-    status: "Photographer On Site",
-    detail: "Estimated wrap: 6:00 PM",
-    image: imageLibrary.hero,
-    tone: "primary",
-  },
-  {
-    project: "Reference HSN-1981",
-    title: "Skyline Penthouse",
-    location: "New York, NY",
-    status: "Editing In Progress",
-    detail: "Delivery window: 12h remaining",
-    image: imageLibrary.livingRoom,
-    tone: "muted",
-  },
-] as const;
+export const activeShoots: {
+  project: string;
+  title: string;
+  location: string;
+  status: string;
+  detail: string;
+  image: string;
+  tone: "primary" | "muted";
+}[] = [];
 
 export const pastDeliveries = [
   {
-    title: "Harbor Light Estates",
-    when: "Delivered 2 days ago",
+    title: "Leisure Isle Retreat",
+    when: "Delivered recently",
     image: imageLibrary.kitchen,
   },
   {
-    title: "Modernist Loft #4",
-    when: "Delivered 1 week ago",
+    title: "Thesen Island Home",
+    when: "Delivered recently",
     image: imageLibrary.bedroom,
   },
   {
-    title: "Canyon Ridge Resort",
-    when: "Delivered 2 weeks ago",
+    title: "Knysna Heads Villa",
+    when: "Delivered recently",
     image: imageLibrary.hero,
   },
   {
-    title: "Executive Suite A",
-    when: "Delivered 3 weeks ago",
+    title: "Plett Cliffside Apartment",
+    when: "Delivered recently",
     image: imageLibrary.apartment,
   },
 ] as const;

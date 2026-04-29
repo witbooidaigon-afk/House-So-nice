@@ -19,6 +19,9 @@ export function PortfolioGrid() {
     return portfolioItems[(offset + index) % portfolioItems.length];
   });
 
+  const goNext = () => setOffset((current) => (current + 1) % portfolioItems.length);
+  const goPrev = () => setOffset((current) => (current - 1 + portfolioItems.length) % portfolioItems.length);
+
   return (
     <section id="portfolio" className="py-24 sm:py-32">
       <Container>
@@ -33,18 +36,16 @@ export function PortfolioGrid() {
             <button
               type="button"
               aria-label="Previous portfolio image"
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-outline-variant bg-white text-on-surface hover:border-primary hover:text-primary"
-              onClick={() =>
-                setOffset((current) => (current - 1 + portfolioItems.length) % portfolioItems.length)
-              }
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-outline-variant bg-white text-on-surface transition-all duration-200 hover:scale-105 hover:border-primary hover:text-primary active:scale-95"
+              onClick={goPrev}
             >
               <ArrowLeftIcon className="h-4 w-4" />
             </button>
             <button
               type="button"
               aria-label="Next portfolio image"
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-outline-variant bg-white text-on-surface hover:border-primary hover:text-primary"
-              onClick={() => setOffset((current) => (current + 1) % portfolioItems.length)}
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-outline-variant bg-white text-on-surface transition-all duration-200 hover:scale-105 hover:border-primary hover:text-primary active:scale-95"
+              onClick={goNext}
             >
               <ArrowRightIcon className="h-4 w-4" />
             </button>
@@ -53,7 +54,11 @@ export function PortfolioGrid() {
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {visibleItems.map((item, index) => (
-            <div key={`${item.title}-${item.location}`} style={{ transform: `rotate(${rotations[index]})` }}>
+            <div
+              key={`${offset}-${index}`}
+              className="portfolio-item-enter"
+              style={{ animationDelay: `${index * 65}ms`, transform: `rotate(${rotations[index]})` }}
+            >
               <article className={index % 2 === 0 ? "float-card" : "float-card-delayed"}>
                 <div className="paper-panel p-3 transition-transform duration-300 hover:-translate-y-2">
                   <div className="relative aspect-[3/4] overflow-hidden">

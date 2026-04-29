@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 
 import { brandName, imageLibrary } from "@/data/site";
 
@@ -11,6 +12,35 @@ import { Container } from "@/components/ui/container";
 
 export function AuthPanel() {
   const [tab, setTab] = useState<"track" | "access">("track");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const searchParams = useSearchParams();
+
+  async function handleAdminLogin(e: React.FormEvent) {
+    e.preventDefault();
+    setAuthError(null);
+    setIsLoading(true);
+    try {
+      const res = await fetch("/api/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      if (!res.ok) {
+        const body = await res.json() as { error?: string };
+        setAuthError(body.error ?? "Sign in failed.");
+        return;
+      }
+      const next = searchParams.get("next") ?? "/dashboard";
+      window.location.href = next;
+    } catch {
+      setAuthError("Network error. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  }
 
   return (
     <>
@@ -63,7 +93,7 @@ export function AuthPanel() {
                 </button>
               </div>
 
-              <form className="space-y-8">
+              <form className="space-y-8" onSubmit={tab === "access" ? handleAdminLogin : undefined}>
                 <div className="space-y-6">
                   {tab === "track" ? (
                     <>
@@ -104,57 +134,54 @@ export function AuthPanel() {
                     <>
                       <label className="block">
                         <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/70">
-                          Full Name
-                        </span>
-                        <input
-                          className="w-full border-0 border-b border-outline-variant/50 bg-surface-container-lowest/50 px-0 py-3 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none"
-                          placeholder="Listing agent or host"
-                          type="text"
-                        />
-                      </label>
-
-                      <label className="block">
-                        <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/70">
                           Email Address
                         </span>
                         <input
                           className="w-full border-0 border-b border-outline-variant/50 bg-surface-container-lowest/50 px-0 py-3 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none"
-                          placeholder="client@housesonice.com"
+                          placeholder="admin@housesonice.com"
                           type="email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          required
+                          autoComplete="email"
                         />
                       </label>
 
                       <label className="block">
                         <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/70">
-                          Mobile Number
+                          Password
                         </span>
                         <input
                           className="w-full border-0 border-b border-outline-variant/50 bg-surface-container-lowest/50 px-0 py-3 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none"
-                          placeholder="+27 82 000 0000"
-                          type="tel"
+                          placeholder="••••••••"
+                          type="password"
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          required
+                          autoComplete="current-password"
                         />
                       </label>
 
-                      <label className="block">
-                        <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/70">
-                          Property Address
-                        </span>
-                        <input
-                          className="w-full border-0 border-b border-outline-variant/50 bg-surface-container-lowest/50 px-0 py-3 text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none"
-                          placeholder="123 Signature Ave, Mayfair"
-                          type="text"
-                        />
-                      </label>
+                      {authError && (
+                        <p className="text-xs font-medium text-red-400">{authError}</p>
+                      )}
                     </>
                   )}
                 </div>
 
-                <Link
-                  href="/tracking"
-                  className={buttonStyles("primary", "lg", true)}
-                >
-                  {tab === "track" ? "Open Live Tracking" : "Request Tracking Access"}
-                </Link>
+                {tab === "track" ? (
+                  <Link href="/tracking" className={buttonStyles("primary", "lg", true)}>
+                    Open Live Tracking
+                  </Link>
+                ) : (
+                  <button
+                    type="submit"
+                    disabled={isLoading}
+                    className={buttonStyles("primary", "lg", true)}
+                  >
+                    {isLoading ? "Signing in…" : "Sign In"}
+                  </button>
+                )}
 
                 <div className="text-center">
                   <a

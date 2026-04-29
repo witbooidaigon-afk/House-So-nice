@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 
 import { pricingTiers } from "@/data/site";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 import { ArrowDoodle } from "@/components/home/doodles";
 import { buttonStyles } from "@/components/ui/button";
@@ -8,14 +11,18 @@ import { Container } from "@/components/ui/container";
 import { CameraIcon, CheckIcon } from "@/components/ui/icons";
 
 export function PricingCards() {
+  const sectionRef = useScrollReveal<HTMLElement>();
   const tier = pricingTiers[0];
 
   return (
-    <section id="pricing" className="relative overflow-hidden py-24 sm:py-32">
+    <section ref={sectionRef} id="pricing" className="relative overflow-hidden py-24 sm:py-32">
       <ArrowDoodle className="doodle-drift absolute left-1/2 top-16 hidden h-16 w-24 -translate-x-1/2 text-on-surface lg:block" />
 
       <Container className="relative z-10">
-        <div className="mx-auto max-w-3xl text-center">
+        <div
+          className="reveal mx-auto max-w-3xl text-center"
+          style={{ "--reveal-delay": "0ms" }}
+        >
           <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-primary">Pricing</p>
           <h2 className="mt-4 text-4xl font-black tracking-tightest text-on-surface sm:text-5xl">
             One live tier.
@@ -28,7 +35,10 @@ export function PricingCards() {
           </p>
         </div>
 
-        <div className="mx-auto mt-14 max-w-3xl">
+        <div
+          className="reveal mx-auto mt-14 max-w-3xl"
+          style={{ "--reveal-delay": "80ms" }}
+        >
           <article className="paper-panel relative overflow-hidden p-8 sm:p-12">
             <div className="absolute right-6 top-6 hidden sm:block">
               <span className="camera-pulse inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary text-on-primary">
@@ -44,7 +54,7 @@ export function PricingCards() {
                 <h3 className="mt-5 text-3xl font-black tracking-tightest text-on-surface sm:text-4xl">
                   {tier.name}
                 </h3>
-                <div className="mt-4 flex items-end gap-2">
+                <div className="price-reveal mt-4 flex items-end gap-2">
                   <span className="text-6xl font-black tracking-tightest text-on-surface">{tier.price}</span>
                   <span className="pb-2 text-sm font-medium uppercase tracking-[0.18em] text-on-surface-variant">
                     {tier.cadence}
@@ -58,20 +68,21 @@ export function PricingCards() {
             </div>
 
             <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {tier.features.map((feature) => (
+              {tier.features.map((feature, index) => (
                 <li
                   key={feature}
-                  className="rounded-[1.4rem] border border-outline-variant/80 bg-white/75 px-5 py-4 text-sm font-medium text-on-surface"
+                  className="reveal rounded-[1.4rem] border border-outline-variant/80 bg-white/75 px-5 py-4 text-sm font-medium text-on-surface"
+                  style={{ "--reveal-delay": `${140 + index * 45}ms`, "--check-delay": `${140 + index * 45 + 80}ms` }}
                 >
                   <span className="flex items-center gap-3">
-                    <CheckIcon className="h-4 w-4 shrink-0 text-primary" />
+                    <CheckIcon className="check-icon h-4 w-4 shrink-0 text-primary" />
                     <span>{feature}</span>
                   </span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
               <p className="text-sm font-light text-on-surface-variant">
                 More media add-ons are coming soon, but the core booking flow is live right now.
               </p>

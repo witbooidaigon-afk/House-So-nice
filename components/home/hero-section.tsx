@@ -20,6 +20,18 @@ type TimingOption = (typeof timingOptions)[number] | "";
 export function HeroSection() {
   const [propertyType, setPropertyType] = useState<PropertyType>("");
   const [timing, setTiming] = useState<TimingOption>("");
+  const [animatingPropertyChip, setAnimatingPropertyChip] = useState<string | null>(null);
+  const [animatingTimingChip, setAnimatingTimingChip] = useState<string | null>(null);
+
+  const handlePropertyType = (type: PropertyType) => {
+    setPropertyType(propertyType === type ? "" : type);
+    setAnimatingPropertyChip(type as string);
+  };
+
+  const handleTiming = (option: TimingOption) => {
+    setTiming(timing === option ? "" : option);
+    setAnimatingTimingChip(option as string);
+  };
 
   return (
     <section className="relative flex min-h-screen items-center overflow-hidden">
@@ -42,7 +54,10 @@ export function HeroSection() {
       <Container className="relative z-10 py-32 lg:py-40">
 
         {/* Live ticker */}
-        <div className="mb-10 flex items-center gap-5 border-b border-white/15 pb-5">
+        <div
+          className="hero-enter mb-10 flex items-center gap-5 border-b border-white/15 pb-5"
+          style={{ animationDelay: "0ms" }}
+        >
           <div className="flex shrink-0 items-center gap-2">
             <span className="camera-pulse inline-flex h-2 w-2 rounded-full bg-primary" />
             <span className="text-[10px] font-bold uppercase tracking-[0.32em] text-primary">
@@ -50,21 +65,24 @@ export function HeroSection() {
             </span>
           </div>
           <div className="flex items-center gap-4 overflow-hidden text-[10px] font-semibold uppercase tracking-[0.22em] text-white/55">
-            <span>Cape Town</span>
+            <span>Knysna</span>
             <span className="text-white/25">·</span>
-            <span>3 Shooters Active</span>
+            <span>1 Photographer Active</span>
             <span className="text-white/25">·</span>
-            <span className="text-primary">Queue 65%</span>
+            <span>Garden Route Coverage</span>
             <span className="text-white/25">·</span>
-            <span>Available Now</span>
+            <span className="text-primary">Available to Book</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_420px] lg:gap-20">
+        <div className="grid grid-cols-1 items-start gap-12 xl:grid-cols-[1fr_420px] xl:gap-20">
 
           {/* LEFT: headline + copy */}
-          <div>
-            <h1 className="mb-6 font-headline text-[3.5rem] font-bold leading-[0.9] tracking-[-0.03em] text-white sm:text-[5rem] md:text-[6rem] lg:text-[7.5rem]">
+          <div
+            className="hero-enter"
+            style={{ animationDelay: "130ms" }}
+          >
+            <h1 className="mb-6 font-headline text-[3.5rem] font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-[5rem] md:text-[6rem] lg:text-[7.5rem] xl:text-[6.5rem]">
               shoot homes
               <br />
               so nice
@@ -74,21 +92,27 @@ export function HeroSection() {
               the scroll
             </h1>
 
-            <p className="max-w-md text-base font-light leading-8 text-white/65 sm:text-lg">
+            <p
+              className="hero-enter max-w-md text-base font-light leading-8 text-white/65 sm:text-lg"
+              style={{ animationDelay: "320ms" }}
+            >
               Book fast, get cameras moving, and follow the job live
               from request to delivery.
             </p>
           </div>
 
           {/* RIGHT: entry card */}
-          <div className="paper-panel p-7 sm:p-8">
+          <div
+            className="hero-enter-right paper-panel p-7 sm:p-8"
+            style={{ animationDelay: "220ms" }}
+          >
 
             {/* Live status row */}
             <div className="mb-6 flex items-center gap-3 bg-surface-container-low px-4 py-3">
               <span className="camera-pulse inline-flex h-2 w-2 rounded-full bg-primary" />
               <div>
-                <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-primary">Live Service · Cape Town</p>
-                <p className="mt-0.5 text-[10px] font-semibold text-on-surface-variant">3 Shooters Out · Queue 65% · Available Now</p>
+                <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-primary">Live Service · Knysna</p>
+                <p className="mt-0.5 text-[10px] font-semibold text-on-surface-variant">1 Photographer · Garden Route · Available to Book</p>
               </div>
             </div>
 
@@ -98,7 +122,7 @@ export function HeroSection() {
               </span>
               <input
                 type="text"
-                placeholder="123 Signature Ave, Cape Town"
+                placeholder="12 Grey St, Knysna"
                 className="w-full border-0 border-b border-outline-variant bg-transparent py-3 text-base text-on-surface placeholder:text-on-surface-variant/30 focus:border-primary focus:outline-none"
               />
             </label>
@@ -113,12 +137,14 @@ export function HeroSection() {
                     <button
                       key={type}
                       type="button"
-                      onClick={() => setPropertyType(propertyType === type ? "" : type)}
+                      onClick={() => handlePropertyType(type)}
+                      onAnimationEnd={() => setAnimatingPropertyChip(null)}
                       className={cn(
                         "rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors",
                         propertyType === type
                           ? "bg-primary text-on-primary"
-                          : "bg-surface-container-highest text-on-surface-variant hover:bg-surface-container-high"
+                          : "bg-surface-container-highest text-on-surface-variant hover:bg-surface-container-high",
+                        animatingPropertyChip === type && "chip-pop"
                       )}
                     >
                       {type}
@@ -136,12 +162,14 @@ export function HeroSection() {
                     <button
                       key={option}
                       type="button"
-                      onClick={() => setTiming(timing === option ? "" : option)}
+                      onClick={() => handleTiming(option)}
+                      onAnimationEnd={() => setAnimatingTimingChip(null)}
                       className={cn(
                         "rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-colors",
                         timing === option
                           ? "bg-primary text-on-primary"
-                          : "bg-surface-container-highest text-on-surface-variant hover:bg-surface-container-high"
+                          : "bg-surface-container-highest text-on-surface-variant hover:bg-surface-container-high",
+                        animatingTimingChip === option && "chip-pop"
                       )}
                     >
                       {option}

@@ -1,12 +1,45 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { activeShoots, brandName, imageLibrary, pastDeliveries } from "@/data/site";
+import {
+  activeShoots as fallbackActiveShoots,
+  pastDeliveries as fallbackPastDeliveries,
+} from "@/data/site";
 
 import { buttonStyles } from "@/components/ui/button";
 import { LocationIcon, EditIcon, ShutterIcon, ZoomIcon } from "@/components/ui/icons";
 
-export function DashboardContent() {
+type DashboardShoot = {
+  id?: string;
+  project: string;
+  title: string;
+  location: string;
+  status: string;
+  detail: string;
+  image: string;
+  tone: "primary" | "muted";
+  locationState?: string;
+  locationUpdatedLabel?: string;
+  locationCoordinates?: string;
+  locationHref?: string;
+};
+
+type DashboardDelivery = {
+  id?: string;
+  title: string;
+  when: string;
+  image: string;
+};
+
+type DashboardContentProps = {
+  activeShoots?: readonly DashboardShoot[];
+  pastDeliveries?: readonly DashboardDelivery[];
+};
+
+export function DashboardContent({
+  activeShoots = fallbackActiveShoots,
+  pastDeliveries = fallbackPastDeliveries,
+}: DashboardContentProps) {
   return (
     <div className="max-w-6xl">
       <header className="mb-12 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
@@ -15,26 +48,18 @@ export function DashboardContent() {
             Track our shoots.
           </h1>
           <p className="mt-3 text-lg font-light text-on-surface-variant">
-            See where the team is, how busy the day is, and what stage each booking is in.
+            Follow shoot progress, check availability, and see what is in delivery.
           </p>
         </div>
 
-        <div className="ghost-border flex items-center gap-4 bg-surface-container-low p-4">
-          <div className="relative h-12 w-12 overflow-hidden rounded-full">
-            <Image
-              src={imageLibrary.profile}
-              alt="Tracking access card portrait."
-              fill
-              className="object-cover"
-              sizes="48px"
-            />
-          </div>
+        <div className="ghost-border flex items-center gap-3 bg-surface-container-low px-5 py-4">
+          <span className="camera-pulse inline-flex h-2 w-2 shrink-0 rounded-full bg-primary" />
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.1em] text-on-surface">
-              Booking Ref HSN-2048
+              Knysna · Garden Route
             </p>
             <p className="text-xs font-medium uppercase tracking-[0.12em] text-primary/80">
-              Live Tracking Active
+              1 Photographer Active
             </p>
           </div>
         </div>
@@ -44,94 +69,139 @@ export function DashboardContent() {
         <section className="space-y-6 lg:col-span-2">
           <div className="flex items-center justify-between gap-4">
             <h2 className="text-2xl font-bold uppercase tracking-tight">Live Activity</h2>
-            <span className="rounded-full bg-primary/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
-              2 In Progress
-            </span>
+            {activeShoots.length > 0 && (
+              <span className="rounded-full bg-primary/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                {activeShoots.length} In Progress
+              </span>
+            )}
           </div>
           <div className="grid gap-4">
-            {activeShoots.map((shoot) => (
-              <article
-                key={shoot.title}
-                className="ghost-border flex flex-col gap-6 rounded-[8px] bg-surface-container-high p-6 md:flex-row md:items-center md:justify-between"
-              >
-                <div className="flex w-full items-center gap-5">
-                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[4px]">
-                    <Image
-                      src={shoot.image}
-                      alt={shoot.title}
-                      fill
-                      className={shoot.tone === "muted" ? "object-cover grayscale opacity-55" : "object-cover"}
-                      sizes="96px"
-                    />
-                  </div>
-                  <div className="flex-1">
-                    <p
-                      className={
-                        shoot.tone === "primary"
-                          ? "text-[10px] font-bold uppercase tracking-[0.2em] text-primary"
-                          : "text-[10px] font-bold uppercase tracking-[0.2em] text-secondary"
-                      }
-                    >
-                      {shoot.project}
-                    </p>
-                    <h3 className="mt-2 text-2xl font-bold text-on-surface">{shoot.title}</h3>
-                    <div className="mt-3 flex items-center gap-2 text-on-surface-variant">
-                      <LocationIcon className="h-4 w-4" />
-                      <span className="text-sm">{shoot.location}</span>
+            {activeShoots.length === 0 ? (
+              <div className="ghost-border flex items-center gap-5 rounded-[8px] bg-surface-container-low px-8 py-10">
+                <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-on-surface/20" />
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-[0.18em] text-on-surface/50">
+                    Idle
+                  </p>
+                  <p className="mt-1 text-sm font-light text-on-surface-variant">
+                    No shoot in progress. Status updates when the photographer goes live on the app.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              activeShoots.map((shoot) => (
+                <article
+                  key={shoot.id ?? shoot.title}
+                  className="ghost-border flex flex-col gap-6 rounded-[8px] bg-surface-container-high p-6 md:flex-row md:items-center md:justify-between"
+                >
+                  <div className="flex w-full items-center gap-5">
+                    <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[4px]">
+                      <Image
+                        src={shoot.image}
+                        alt={shoot.title}
+                        fill
+                        className={shoot.tone === "muted" ? "object-cover grayscale opacity-55" : "object-cover"}
+                        sizes="96px"
+                      />
+                    </div>
+                    <div className="flex-1">
+                      <p
+                        className={
+                          shoot.tone === "primary"
+                            ? "text-[10px] font-bold uppercase tracking-[0.2em] text-primary"
+                            : "text-[10px] font-bold uppercase tracking-[0.2em] text-secondary"
+                        }
+                      >
+                        {shoot.project}
+                      </p>
+                      <h3 className="mt-2 text-2xl font-bold text-on-surface">{shoot.title}</h3>
+                      <div className="mt-3 flex items-center gap-2 text-on-surface-variant">
+                        <LocationIcon className="h-4 w-4" />
+                        <span className="text-sm">{shoot.location}</span>
+                      </div>
+                      <div className="mt-4 flex flex-wrap items-center gap-2">
+                        <span
+                          className={
+                            shoot.locationHref
+                              ? "rounded-full bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-primary"
+                              : "rounded-full bg-on-surface/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-on-surface-variant"
+                          }
+                        >
+                          {shoot.locationState ?? "Location sharing off"}
+                        </span>
+                        {shoot.locationUpdatedLabel ? (
+                          <span className="text-xs font-medium uppercase tracking-[0.16em] text-on-surface-variant/70">
+                            {shoot.locationUpdatedLabel}
+                          </span>
+                        ) : null}
+                        {shoot.locationHref ? (
+                          <Link
+                            href={shoot.locationHref}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-xs font-bold uppercase tracking-[0.18em] text-primary hover:text-primary/80"
+                          >
+                            Open Map
+                          </Link>
+                        ) : null}
+                      </div>
+                      {shoot.locationCoordinates ? (
+                        <p className="mt-2 text-xs font-medium uppercase tracking-[0.16em] text-on-surface-variant/60">
+                          Pin {shoot.locationCoordinates}
+                        </p>
+                      ) : null}
                     </div>
                   </div>
-                </div>
-                <div className="flex w-full flex-col items-start gap-1 md:w-auto md:items-end">
-                  <div
-                    className={
-                      shoot.tone === "primary"
-                        ? "flex items-center gap-2 text-primary"
-                        : "flex items-center gap-2 text-on-surface"
-                    }
-                  >
-                    {shoot.tone === "primary" ? (
-                      <ShutterIcon className="h-5 w-5" />
-                    ) : (
-                      <EditIcon className="h-5 w-5" />
-                    )}
-                    <span className="text-sm font-bold">{shoot.status}</span>
+                  <div className="flex w-full flex-col items-start gap-1 md:w-auto md:items-end">
+                    <div
+                      className={
+                        shoot.tone === "primary"
+                          ? "flex items-center gap-2 text-primary"
+                          : "flex items-center gap-2 text-on-surface"
+                      }
+                    >
+                      {shoot.tone === "primary" ? (
+                        <ShutterIcon className="h-5 w-5" />
+                      ) : (
+                        <EditIcon className="h-5 w-5" />
+                      )}
+                      <span className="text-sm font-bold">{shoot.status}</span>
+                    </div>
+                    <p className="text-sm text-on-surface-variant">{shoot.detail}</p>
                   </div>
-                  <p className="text-sm text-on-surface-variant">{shoot.detail}</p>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))
+            )}
           </div>
         </section>
 
         <section className="space-y-6">
-          <h2 className="text-2xl font-bold uppercase tracking-tight">Today's Queue</h2>
+          <h2 className="text-2xl font-bold uppercase tracking-tight">Field Status</h2>
           <div className="rounded-[8px] bg-surface-container p-8">
             <div>
-              <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
-                Field Load
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
+                Active Photographer
               </p>
-              <div className="h-1 overflow-hidden rounded-full bg-surface-container-highest">
-                <div className="h-full w-[65%] bg-primary" />
-              </div>
-              <div className="mt-2 flex justify-between text-xs">
-                <span className="text-on-surface-variant">Current team capacity</span>
-                <span className="font-bold text-primary">65%</span>
-              </div>
+              <p className="text-4xl font-bold text-on-surface">1</p>
+              <p className="mt-1 text-sm font-light text-on-surface-variant">Based in Knysna</p>
             </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-4">
-              <div className="rounded-[8px] bg-surface-container-low p-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
-                  Shooters Out
-                </p>
-                <p className="mt-2 text-4xl font-bold">3</p>
-              </div>
-              <div className="rounded-[8px] bg-surface-container-low p-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
-                  Deliveries Today
-                </p>
-                <p className="mt-2 text-4xl font-bold">8</p>
-              </div>
+            <div className="mt-8 rounded-[8px] bg-surface-container-low p-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
+                Coverage Area
+              </p>
+              <p className="mt-2 text-sm font-medium leading-6 text-on-surface">
+                Knysna and surrounding Garden Route areas
+              </p>
+            </div>
+
+            <div className="mt-4 rounded-[8px] bg-surface-container-low p-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
+                Live Status
+              </p>
+              <p className="mt-2 text-sm font-medium leading-6 text-on-surface-variant">
+                Status and location update here automatically once the photographer goes live in the app.
+              </p>
             </div>
 
             <Link href="/booking" className={`mt-8 ${buttonStyles("primary", "lg", true)}`}>
@@ -154,7 +224,7 @@ export function DashboardContent() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
             {pastDeliveries.map((delivery) => (
               <article
-                key={delivery.title}
+                key={delivery.id ?? delivery.title}
                 className="flex flex-col overflow-hidden rounded-[8px] bg-surface-container-high"
               >
                 <div className="group relative aspect-[4/3] overflow-hidden">
@@ -186,14 +256,34 @@ export function DashboardContent() {
           </div>
         </section>
 
-        <section className="ghost-border mt-10 rounded-[8px] bg-surface-container-low p-6 lg:col-span-3">
+        <section className="ghost-border mt-10 rounded-[8px] bg-surface-container-low p-8 lg:col-span-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
-            {brandName.toUpperCase()} Tracking
+            How the tracker works
           </p>
-          <p className="mt-3 max-w-3xl text-base font-light text-on-surface-variant">
-            This portal is for live job visibility, not for managing full user profiles. It is
-            built to let clients quickly check where a shoot is, how busy the day is, and what
-            happens next in the delivery queue.
+          <h2 className="mt-3 text-2xl font-bold text-on-surface">
+            Live status connects through the photographer app.
+          </h2>
+          <p className="mt-3 max-w-3xl text-base font-light leading-7 text-on-surface-variant">
+            This portal will pull real-time shoot data directly from a dedicated mobile app used
+            by the photographer. Once a shoot is accepted and started on their end, status updates,
+            stage changes, and availability will appear here automatically — no manual updates, no
+            guesswork.
+          </p>
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { step: "01", label: "Photographer accepts the shoot on the mobile app" },
+              { step: "02", label: "The app sends live stage updates to this portal" },
+              { step: "03", label: "Status, location, and availability appear here in real time" },
+              { step: "04", label: "You receive delivery confirmation once the job is complete" },
+            ].map((item) => (
+              <div key={item.step} className="rounded-[8px] bg-surface-container p-5">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">{item.step}</p>
+                <p className="mt-3 text-sm font-medium leading-6 text-on-surface">{item.label}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-xs font-medium uppercase tracking-[0.16em] text-on-surface-variant/60">
+            Tracking app in development · Live data will populate automatically once connected
           </p>
         </section>
       </div>
