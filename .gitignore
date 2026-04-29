@@ -12,3 +12,4 @@ npm-debug.log*
 mobile/.env
 mobile/.env.*
 !mobile/.env.example
+mobile/dist/

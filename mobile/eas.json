@@ -8,17 +8,20 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
-      }
+      },
+      "environment": "preview"
     },
     "production": {
       "android": {
         "buildType": "app-bundle"
-      }
+      },
+      "environment": "production"
     },
     "simulator": {
       "ios": {
         "simulator": true
-      }
+      },
+      "environment": "preview"
     }
   }
 }
