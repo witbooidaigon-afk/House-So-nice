@@ -14,7 +14,7 @@ function SummaryItem({
   value: string;
 }) {
   return (
-    <div className="rounded-[8px] bg-surface-container-low p-4">
+    <div className="rounded-[1.2rem] bg-surface-container-low p-4">
       <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
         {label}
       </p>
@@ -30,7 +30,7 @@ export function BookingSummary({
 }: BookingSummaryProps) {
   return (
     <section className="space-y-6">
-      <div className="ghost-border bg-surface-container p-6 sm:p-8">
+      <div className="paper-panel rounded-[2rem] p-6 sm:p-8">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
@@ -40,7 +40,7 @@ export function BookingSummary({
               Review everything before you confirm.
             </h3>
           </div>
-          <div className="rounded-[8px] bg-primary px-5 py-4 text-on-primary">
+          <div className="rounded-[1.5rem] bg-primary px-5 py-4 text-on-primary">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em]">Starting price</p>
             <p className="mt-2 text-3xl font-bold">{startingPrice}</p>
           </div>

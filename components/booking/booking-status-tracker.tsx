@@ -16,7 +16,7 @@ export function BookingStatusTracker({
   className,
 }: BookingStatusTrackerProps) {
   return (
-    <section className={cn("ghost-border bg-surface-container p-6 sm:p-8", className)}>
+    <section className={cn("paper-panel rounded-[2rem] p-6 sm:p-8", className)}>
       {title ? (
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">{title}</p>
       ) : null}
@@ -32,7 +32,7 @@ export function BookingStatusTracker({
             <div
               key={status}
               className={cn(
-                "rounded-[8px] p-4",
+                "rounded-[1.5rem] p-4",
                 isCurrent && "border border-primary bg-primary/10",
                 isComplete && "bg-surface-container-high",
                 !isComplete && !isCurrent && "bg-surface-container-low"

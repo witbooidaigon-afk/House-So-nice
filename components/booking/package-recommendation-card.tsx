@@ -38,7 +38,7 @@ export function PackageRecommendationCard({
         : "Standard dispatch review applied.";
 
   return (
-    <aside className={cn("ghost-border bg-surface-container p-6 shadow-ambient", className)}>
+    <aside className={cn("paper-panel rounded-[2rem] p-6", className)}>
       <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
         Recommended service
       </p>
@@ -51,13 +51,13 @@ export function PackageRecommendationCard({
       </p>
 
       <div className="mt-6 grid grid-cols-2 gap-4">
-        <div className="rounded-[8px] bg-surface-container-low p-4">
+        <div className="rounded-[1.5rem] bg-surface-container-low p-4">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
             Starting price
           </p>
           <p className="mt-2 text-3xl font-bold text-on-surface">{startingPrice}</p>
         </div>
-        <div className="rounded-[8px] bg-surface-container-low p-4">
+        <div className="rounded-[1.5rem] bg-surface-container-low p-4">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
             Turnaround
           </p>
@@ -82,7 +82,7 @@ export function PackageRecommendationCard({
         </p>
       </div>
 
-      <div className="mt-6 space-y-2 rounded-[8px] bg-surface-container-low p-4">
+      <div className="mt-6 space-y-2 rounded-[1.5rem] bg-surface-container-low p-4">
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Service fit notes</p>
         <p className="text-sm font-light text-on-surface-variant">{timingNote}</p>
         <p className="text-sm font-light text-on-surface-variant">{urgencyNote}</p>

@@ -98,7 +98,7 @@ export function Header({ mode = "inner" }: HeaderProps) {
               Track
             </Link>
             <Link href="/booking" className={buttonStyles("primary", "sm")}>
-              Book
+              Book Now
             </Link>
             <button
               type="button"

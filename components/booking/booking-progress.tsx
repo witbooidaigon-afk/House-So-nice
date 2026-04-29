@@ -29,10 +29,10 @@ export function BookingProgress({ currentStep, onJump }: BookingProgressProps) {
             onClick={() => index <= currentStep && onJump(index)}
             className={
               index === currentStep
-                ? "bg-primary px-3 py-3 text-left text-xs font-bold uppercase tracking-[0.18em] text-on-primary"
+                ? "rounded-[1rem] bg-primary px-3 py-3 text-left text-xs font-bold uppercase tracking-[0.18em] text-on-primary"
                 : index < currentStep
-                  ? "bg-surface-container-highest px-3 py-3 text-left text-xs font-bold uppercase tracking-[0.18em] text-on-surface"
-                  : "bg-surface-container-low px-3 py-3 text-left text-xs font-bold uppercase tracking-[0.18em] text-on-surface-variant/60"
+                  ? "rounded-[1rem] bg-surface-container-highest px-3 py-3 text-left text-xs font-bold uppercase tracking-[0.18em] text-on-surface"
+                  : "rounded-[1rem] bg-surface-container-low px-3 py-3 text-left text-xs font-bold uppercase tracking-[0.18em] text-on-surface-variant/60"
             }
           >
             <span className="block">{step.short}</span>

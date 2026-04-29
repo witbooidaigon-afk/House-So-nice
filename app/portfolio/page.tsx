@@ -31,7 +31,7 @@ export default function PortfolioPage() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
             {portfolioItems.map((item) => (
               <article key={item.title} className="space-y-4">
-                <div className="ghost-border relative aspect-[4/5] overflow-hidden rounded-[8px]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-outline-variant/50">
                   <Image
                     src={item.image}
                     alt={item.alt}

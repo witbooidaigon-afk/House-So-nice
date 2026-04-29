@@ -41,7 +41,7 @@ export default function HowItWorksPage() {
               return (
                 <article
                   key={item.step}
-                  className="ghost-border flex aspect-square flex-col justify-between bg-surface-container-high p-8"
+                  className="paper-panel flex aspect-square flex-col justify-between rounded-[2rem] p-8"
                 >
                   <span className="text-5xl font-black text-primary">{item.step}</span>
                   <div>
@@ -62,7 +62,7 @@ export default function HowItWorksPage() {
             {workflowDetails.map((detail, index) => (
               <article
                 key={detail.title}
-                className="ghost-border grid grid-cols-1 gap-8 bg-surface-container p-8 md:grid-cols-[160px_1fr]"
+                className="paper-panel grid grid-cols-1 gap-8 rounded-[2rem] p-8 md:grid-cols-[160px_1fr]"
               >
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-primary">
@@ -78,7 +78,7 @@ export default function HowItWorksPage() {
                     {detail.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="rounded-[8px] bg-surface-container-low p-4 text-sm font-light text-on-surface"
+                        className="rounded-[1.2rem] bg-surface-container-low p-4 text-sm font-light text-on-surface"
                       >
                         {bullet}
                       </li>
@@ -89,7 +89,7 @@ export default function HowItWorksPage() {
             ))}
           </section>
 
-          <section className="ghost-border mt-16 bg-surface-container-low p-8">
+          <section className="paper-panel mt-16 rounded-[2rem] p-8">
             <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-primary">
               Tracking
             </p>

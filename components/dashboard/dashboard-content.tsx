@@ -52,7 +52,7 @@ export function DashboardContent({
           </p>
         </div>
 
-        <div className="ghost-border flex items-center gap-3 bg-surface-container-low px-5 py-4">
+        <div className="inline-flex items-center gap-3 rounded-[2rem] border border-outline-variant/70 bg-white/90 px-5 py-3 shadow-[0_4px_16px_rgba(8,32,51,0.06)]">
           <span className="camera-pulse inline-flex h-2 w-2 shrink-0 rounded-full bg-primary" />
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.1em] text-on-surface">
@@ -77,7 +77,7 @@ export function DashboardContent({
           </div>
           <div className="grid gap-4">
             {activeShoots.length === 0 ? (
-              <div className="ghost-border flex items-center gap-5 rounded-[8px] bg-surface-container-low px-8 py-10">
+              <div className="ghost-border flex items-center gap-5 rounded-[2rem] bg-surface-container-low px-8 py-10">
                 <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-on-surface/20" />
                 <div>
                   <p className="text-sm font-bold uppercase tracking-[0.18em] text-on-surface/50">
@@ -92,7 +92,7 @@ export function DashboardContent({
               activeShoots.map((shoot) => (
                 <article
                   key={shoot.id ?? shoot.title}
-                  className="ghost-border flex flex-col gap-6 rounded-[8px] bg-surface-container-high p-6 md:flex-row md:items-center md:justify-between"
+                  className="paper-panel flex flex-col gap-6 rounded-[2rem] p-6 md:flex-row md:items-center md:justify-between"
                 >
                   <div className="flex w-full items-center gap-5">
                     <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[4px]">
@@ -177,7 +177,7 @@ export function DashboardContent({
 
         <section className="space-y-6">
           <h2 className="text-2xl font-bold uppercase tracking-tight">Field Status</h2>
-          <div className="rounded-[8px] bg-surface-container p-8">
+          <div className="paper-panel rounded-[2rem] p-8">
             <div>
               <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
                 Active Photographer
@@ -186,7 +186,7 @@ export function DashboardContent({
               <p className="mt-1 text-sm font-light text-on-surface-variant">Based in Knysna</p>
             </div>
 
-            <div className="mt-8 rounded-[8px] bg-surface-container-low p-5">
+            <div className="mt-8 rounded-[1.5rem] bg-surface-container-low p-5">
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
                 Coverage Area
               </p>
@@ -225,7 +225,7 @@ export function DashboardContent({
             {pastDeliveries.map((delivery) => (
               <article
                 key={delivery.id ?? delivery.title}
-                className="flex flex-col overflow-hidden rounded-[8px] bg-surface-container-high"
+                className="paper-panel flex flex-col overflow-hidden rounded-[2rem]"
               >
                 <div className="group relative aspect-[4/3] overflow-hidden">
                   <Image
@@ -256,7 +256,7 @@ export function DashboardContent({
           </div>
         </section>
 
-        <section className="ghost-border mt-10 rounded-[8px] bg-surface-container-low p-8 lg:col-span-3">
+        <section className="paper-panel mt-10 rounded-[2rem] p-8 lg:col-span-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
             How the tracker works
           </p>
@@ -276,7 +276,7 @@ export function DashboardContent({
               { step: "03", label: "Status, location, and availability appear here in real time" },
               { step: "04", label: "You receive delivery confirmation once the job is complete" },
             ].map((item) => (
-              <div key={item.step} className="rounded-[8px] bg-surface-container p-5">
+              <div key={item.step} className="rounded-[1.2rem] bg-surface-container p-5">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">{item.step}</p>
                 <p className="mt-3 text-sm font-medium leading-6 text-on-surface">{item.label}</p>
               </div>

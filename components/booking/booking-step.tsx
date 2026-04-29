@@ -15,7 +15,7 @@ export function BookingStep({
     <section className="space-y-8">
       <div>
         <div className="mb-4 flex items-center gap-4">
-          <span className="bg-primary px-3 py-1 text-xs font-bold text-on-primary">
+          <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold text-on-primary">
             {stepNumber}
           </span>
           <h2 className="text-xl font-bold uppercase tracking-[0.18em] text-on-surface">

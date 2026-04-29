@@ -1,8 +1,8 @@
 import { imageLibrary } from "@/data/site";
 import { DashboardLiveData } from "@/components/dashboard/dashboard-live-data";
-import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
+import { Container } from "@/components/ui/container";
 import { createSupabaseServerClient } from "@/lib/supabase";
 import {
   ACTIVE_TRACKING_STATUSES,
@@ -51,18 +51,17 @@ export default async function TrackingPage() {
 
   return (
     <>
-      <Header mode="dashboard" />
-      <div className="flex min-h-screen flex-col pt-20 md:flex-row">
-        <DashboardSidebar />
-        <main className="flex-1 p-4 sm:p-8 lg:p-12 md:ml-64">
+      <Header mode="inner" />
+      <main className="min-h-screen pb-24 pt-32">
+        <Container>
           <DashboardLiveData
             initialActiveShoots={activeShoots}
             initialRecentCompletions={recentCompletions}
             activeFallbackImage={imageLibrary.hero}
             completionFallbackImage={imageLibrary.kitchen}
           />
-        </main>
-      </div>
+        </Container>
+      </main>
       <Footer />
     </>
   );

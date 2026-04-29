@@ -67,7 +67,7 @@ export function AuthPanel() {
               </p>
             </div>
 
-            <div className="ghost-border rounded-[8px] bg-surface-container/70 p-8 backdrop-blur-xl md:p-12">
+            <div className="paper-panel rounded-[2rem] p-8 md:p-12">
               <div className="mb-10 flex gap-8 border-b border-outline-variant/30">
                 <button
                   type="button"
@@ -193,13 +193,13 @@ export function AuthPanel() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-[8px] border border-outline-variant/10 bg-surface-container-high px-4 py-4">
+                  <div className="rounded-[1.5rem] border border-outline-variant/50 bg-white/80 px-4 py-4">
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
                       Shooters Out
                     </p>
                     <p className="mt-3 text-3xl font-bold text-on-surface">03</p>
                   </div>
-                  <div className="rounded-[8px] border border-outline-variant/10 bg-surface-container-high px-4 py-4">
+                  <div className="rounded-[1.5rem] border border-outline-variant/50 bg-white/80 px-4 py-4">
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
                       Queue Load
                     </p>

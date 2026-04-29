@@ -187,7 +187,7 @@ export function BookingForm() {
 
         {submitted ? (
           <div className="space-y-8">
-            <section className="ghost-border bg-surface-container p-8 shadow-ambient sm:p-10">
+            <section className="paper-panel rounded-[2rem] p-8 sm:p-10">
               <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
                 Request received
               </p>
