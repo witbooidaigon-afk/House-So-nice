@@ -1,3 +1,5 @@
+"use client";
+
 import dynamic from "next/dynamic";
 
 const VerifyPage = dynamic(() => import("./_client"), { ssr: false });
