@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Admin + dashboard routes: check hsn-admin-session cookie (existing behavior)
@@ -13,9 +13,9 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Client routes: check Supabase session (skip the auth page itself)
-  if (pathname.startsWith("/client") && pathname !== "/client/auth") {
-    const response = NextResponse.next({ request: { headers: request.headers } });
+  // Client routes: refresh Supabase session + guard (skip /client/auth/* pages)
+  if (pathname.startsWith("/client") && !pathname.startsWith("/client/auth")) {
+    let response = NextResponse.next({ request });
 
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -24,6 +24,10 @@ export async function middleware(request: NextRequest) {
         cookies: {
           getAll: () => request.cookies.getAll(),
           setAll: (cookiesToSet) => {
+            // Update request cookies so server components see the refreshed session
+            cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+            // Recreate response with updated request, then set response cookies for the browser
+            response = NextResponse.next({ request });
             cookiesToSet.forEach(({ name, value, options }) =>
               response.cookies.set(name, value, options)
             );
@@ -41,6 +45,15 @@ export async function middleware(request: NextRequest) {
         new URL(`/client/auth?next=${encodeURIComponent(pathname)}`, request.url)
       );
     }
+
+    // If user has 2FA enrolled but hasn't verified this session, send to verify page
+    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (aal && aal.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
+      return NextResponse.redirect(
+        new URL(`/client/auth/verify?next=${encodeURIComponent(pathname)}`, request.url)
+      );
+    }
+
     return response;
   }
 

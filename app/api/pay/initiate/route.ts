@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { buildPayfastFields, getPayfastUrl } from "@/lib/payfast";
+import { resolveRequestOrigin } from "@/lib/site-url";
 import { createSupabaseAdminClient, createSupabaseSSRClient } from "@/lib/supabase";
 
 export async function POST(request: Request) {
@@ -34,7 +35,18 @@ export async function POST(request: Request) {
   }
 
   const admin = createSupabaseAdminClient();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL!;
+  const siteOrigin = resolveRequestOrigin(request);
+  const missingConfig = [
+    !process.env.PAYFAST_MERCHANT_ID ? "PAYFAST_MERCHANT_ID" : null,
+    !process.env.PAYFAST_MERCHANT_KEY ? "PAYFAST_MERCHANT_KEY" : null,
+  ].filter(Boolean);
+
+  if (missingConfig.length > 0) {
+    return NextResponse.json(
+      { error: `Missing Payfast configuration: ${missingConfig.join(", ")}.` },
+      { status: 500 }
+    );
+  }
 
   // 3. Create booking record with pending_payment status
   const { data: booking, error: bookingErr } = await admin
@@ -78,6 +90,10 @@ export async function POST(request: Request) {
 
   if (paymentErr || !payment) {
     console.error("[pay/initiate] payment insert error:", paymentErr);
+    await admin
+      .from("bookings")
+      .update({ payment_status: "failed" })
+      .eq("id", booking.id);
     return NextResponse.json({ error: "Failed to create payment record." }, { status: 500 });
   }
 
@@ -101,13 +117,13 @@ export async function POST(request: Request) {
     bookingId: booking.id,
     merchantReference: payment.id,
     amountCents: 300000,
-    itemName: "House So Nice — Real Estate Photography",
+    itemName: "House So Nice - Real Estate Photography",
     clientFirstName: firstName,
     clientLastName: lastName,
     clientEmail: clientEmail,
-    returnUrl: `${siteUrl}/payment/return?booking_id=${booking.id}`,
-    cancelUrl: `${siteUrl}/payment/cancel?booking_id=${booking.id}`,
-    notifyUrl: `${siteUrl}/api/pay/itn`,
+    returnUrl: `${siteOrigin}/payment/return?booking_id=${booking.id}`,
+    cancelUrl: `${siteOrigin}/payment/cancel?booking_id=${booking.id}`,
+    notifyUrl: `${siteOrigin}/api/pay/itn`,
   });
 
   return NextResponse.json({

@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { BookingStatusCard } from "@/components/client/booking-status-card";
+import { ChangePasswordButton } from "@/components/client/change-password-button";
+import { LogoutButton } from "@/components/client/logout-button";
 import { createSupabaseAdminClient, createSupabaseSSRClient } from "@/lib/supabase";
 import type { Booking } from "@/types/database";
 
@@ -9,6 +12,10 @@ export default async function ClientDashboardPage() {
   const {
     data: { user },
   } = await ssrClient.auth.getUser();
+
+  if (!user) {
+    redirect("/client/auth");
+  }
 
   const admin = createSupabaseAdminClient();
   const { data: bookings } = await admin
@@ -25,7 +32,14 @@ export default async function ClientDashboardPage() {
             My Account
           </p>
           <h1 className="text-4xl font-black tracking-tight text-on-surface">Dashboard</h1>
-          <p className="mt-2 text-sm text-on-surface-variant">{user!.email}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-4">
+            <p className="text-sm text-on-surface-variant">{user.email}</p>
+            <Link href="/client/profile" className="text-xs font-bold text-primary hover:text-primary/80 transition-colors">
+              Edit profile
+            </Link>
+            <ChangePasswordButton email={user.email!} />
+            <LogoutButton />
+          </div>
         </header>
 
         {!bookings?.length ? (

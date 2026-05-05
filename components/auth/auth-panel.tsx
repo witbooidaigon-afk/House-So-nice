@@ -184,12 +184,26 @@ export function AuthPanel() {
                 )}
 
                 <div className="text-center">
-                  <a
-                    className="text-xs tracking-wide text-on-surface-variant/60 hover:text-primary"
-                    href="#"
-                  >
-                    Need help finding the booking reference?
-                  </a>
+                  {tab === "track" ? (
+                    <div className="space-y-3">
+                      <p className="text-xs tracking-wide text-on-surface-variant/60">
+                        Booking online for the first time?
+                      </p>
+                      <Link
+                        href="/client/auth?tab=signup&next=/booking"
+                        className="text-xs font-bold uppercase tracking-[0.16em] text-primary hover:text-primary/80"
+                      >
+                        Create Client Account
+                      </Link>
+                    </div>
+                  ) : (
+                    <a
+                      className="text-xs tracking-wide text-on-surface-variant/60 hover:text-primary"
+                      href="#"
+                    >
+                      Need help finding the booking reference?
+                    </a>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">

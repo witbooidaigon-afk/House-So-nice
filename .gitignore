@@ -13,3 +13,11 @@ mobile/.env
 mobile/.env.*
 !mobile/.env.example
 mobile/dist/
+
+.vercel
+.claude/
+.devserver.log
+.devserver.err.log
+supabase/.temp/
+tsconfig.tsbuildinfo
+Supabase data base password.txt

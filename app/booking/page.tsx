@@ -12,7 +12,7 @@ export default async function BookingPage() {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    redirect("/client/auth?next=/booking");
+    redirect("/client/auth?tab=signup&next=/booking");
   }
 
   return (

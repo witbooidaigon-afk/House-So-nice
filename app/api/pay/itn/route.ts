@@ -32,14 +32,27 @@ export async function POST(request: NextRequest) {
   }
 
   const { m_payment_id, pf_payment_id, payment_status, amount_gross } = params;
+  if (!m_payment_id) {
+    return new NextResponse("Missing m_payment_id", { status: 400 });
+  }
 
-  // 4. Find payment record by merchant reference (m_payment_id = payments.id)
+  // 4. Find the payment row using the merchant payment ID sent to Payfast.
   const admin = createSupabaseAdminClient();
-  const { data: payment, error: findErr } = await admin
+  let paymentLookup = await admin
     .from("payments")
-    .select("id, booking_id, amount_cents, status")
-    .eq("merchant_reference", m_payment_id)
-    .single();
+    .select("id, booking_id, amount_cents, status, merchant_reference")
+    .eq("id", m_payment_id)
+    .maybeSingle();
+
+  if (!paymentLookup.data) {
+    paymentLookup = await admin
+      .from("payments")
+      .select("id, booking_id, amount_cents, status, merchant_reference")
+      .eq("merchant_reference", m_payment_id)
+      .maybeSingle();
+  }
+
+  const { data: payment, error: findErr } = paymentLookup;
 
   if (findErr || !payment) {
     console.error("[itn] Payment record not found for m_payment_id:", m_payment_id);
@@ -66,9 +79,15 @@ export async function POST(request: NextRequest) {
 
   // 7. Map Payfast status to our status
   const isPaid = payment_status === "COMPLETE";
-  const isFailed = payment_status === "FAILED" || payment_status === "CANCELLED";
-
-  const newPaymentStatus = isPaid ? "paid" : isFailed ? "failed" : "initiated";
+  const newPaymentStatus =
+    payment_status === "COMPLETE"
+      ? "paid"
+      : payment_status === "FAILED"
+        ? "failed"
+        : payment_status === "CANCELLED"
+          ? "cancelled"
+          : "initiated";
+  const statusChanged = payment.status !== newPaymentStatus;
   const newBookingStatus = isPaid ? "confirmed" : undefined;
 
   // 8. Update payment record
@@ -90,12 +109,25 @@ export async function POST(request: NextRequest) {
 
   await admin.from("bookings").update(bookingUpdate).eq("id", payment.booking_id);
 
-  // 10. Log event on confirmed payment
-  if (isPaid) {
+  // 10. Log meaningful terminal payment events once per status change.
+  if (statusChanged && newPaymentStatus !== "initiated") {
+    const eventType =
+      newPaymentStatus === "paid"
+        ? "payment_confirmed"
+        : newPaymentStatus === "failed"
+          ? "payment_failed"
+          : "payment_cancelled";
+    const message =
+      newPaymentStatus === "paid"
+        ? `Payment confirmed. Payfast reference: ${pf_payment_id}`
+        : newPaymentStatus === "failed"
+          ? "Payment failed on Payfast."
+          : "Payment was cancelled on Payfast.";
+
     await admin.from("booking_events").insert({
       booking_id: payment.booking_id,
-      event_type: "payment_confirmed",
-      message: `Payment confirmed. Payfast reference: ${pf_payment_id}`,
+      event_type: eventType,
+      message,
       metadata: { pf_payment_id, amount_gross, payment_status },
     });
   }

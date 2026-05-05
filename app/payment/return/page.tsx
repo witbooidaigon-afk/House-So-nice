@@ -22,7 +22,9 @@ export default async function PaymentReturnPage({
     booking = data;
   }
 
-  const isPaid = booking?.payment_status === "paid";
+  const paymentStatus = booking?.payment_status;
+  const isPaid = paymentStatus === "paid";
+  const isFailed = paymentStatus === "failed" || paymentStatus === "cancelled";
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-surface p-8">
@@ -44,6 +46,25 @@ export default async function PaymentReturnPage({
                 Booking {booking_id.slice(0, 8).toUpperCase()}
               </p>
             )}
+            <Link
+              href="/client/dashboard"
+              className="inline-block rounded-full bg-primary px-8 py-3 text-sm font-bold text-on-primary"
+            >
+              View My Dashboard
+            </Link>
+          </>
+        ) : isFailed ? (
+          <>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-on-surface-variant">
+              Payment Not Completed
+            </p>
+            <h1 className="mb-4 text-4xl font-black tracking-tight text-on-surface">
+              Payment Failed or Cancelled
+            </h1>
+            <p className="mb-8 text-on-surface-variant">
+              Your booking request was saved, but the Payfast payment did not complete. You can
+              try again from your dashboard.
+            </p>
             <Link
               href="/client/dashboard"
               className="inline-block rounded-full bg-primary px-8 py-3 text-sm font-bold text-on-primary"

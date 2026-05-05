@@ -10,9 +10,9 @@ function pfEncode(value: string): string {
 }
 
 function buildParamString(params: Record<string, string>, passphrase?: string): string {
+  // PayFast signature uses field submission order — do NOT sort alphabetically
   const parts = Object.keys(params)
     .filter((k) => params[k] !== "" && params[k] != null)
-    .sort()
     .map((k) => `${k}=${pfEncode(params[k])}`);
 
   if (passphrase) {
