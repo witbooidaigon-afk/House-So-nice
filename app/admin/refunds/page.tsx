@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { RefundActions } from "@/components/admin/refund-actions";
 import { createSupabaseAdminClient } from "@/lib/supabase";
 import type { RefundRequest } from "@/types/database";
 
@@ -27,9 +28,9 @@ export default async function AdminRefundsPage() {
     .order("created_at", { ascending: false });
 
   return (
-    <main className="min-h-screen bg-surface pb-24 pt-24">
-      <div className="mx-auto max-w-4xl px-6">
-        <header className="mb-10 flex items-center gap-4">
+    <main className="min-h-screen bg-surface pb-24 pt-20">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <header className="mb-8 flex flex-wrap items-center gap-4">
           <Link
             href="/admin/bookings"
             className="text-sm text-on-surface-variant hover:text-on-surface"
@@ -40,7 +41,7 @@ export default async function AdminRefundsPage() {
             <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-primary">
               Admin
             </p>
-            <h1 className="text-4xl font-black tracking-tight text-on-surface">
+            <h1 className="text-3xl font-black tracking-tight text-on-surface sm:text-4xl">
               Refund Requests
             </h1>
           </div>
@@ -53,7 +54,7 @@ export default async function AdminRefundsPage() {
             {(requests as RefundWithBooking[]).map((r) => (
               <div
                 key={r.id}
-                className="rounded-2xl border border-outline bg-surface-container p-6"
+                className="rounded-2xl border border-outline bg-surface-container p-5"
               >
                 <div className="mb-3 flex items-start justify-between gap-4">
                   <div>
@@ -76,7 +77,7 @@ export default async function AdminRefundsPage() {
 
                 <p className="mb-3 text-sm text-on-surface-variant">{r.reason}</p>
 
-                <div className="flex items-center justify-between text-xs text-on-surface-variant">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-on-surface-variant">
                   <span>
                     Amount: R
                     {((r.bookings?.amount_cents ?? 0) / 100).toLocaleString("en-ZA")} ·
@@ -86,17 +87,12 @@ export default async function AdminRefundsPage() {
                 </div>
 
                 {r.admin_notes && (
-                  <p className="mt-2 rounded-lg bg-surface p-2 text-xs text-on-surface-variant">
+                  <p className="mt-3 rounded-lg bg-surface p-2 text-xs text-on-surface-variant">
                     Admin notes: {r.admin_notes}
                   </p>
                 )}
 
-                {r.status === "requested" && (
-                  <div className="mt-4 rounded-lg bg-surface p-3 font-mono text-xs text-on-surface-variant">
-                    PATCH /api/admin/refunds/{r.id}{" "}
-                    {`{ "status": "approved" | "rejected", "admin_notes": "..." }`}
-                  </div>
-                )}
+                {r.status === "requested" && <RefundActions refundId={r.id} />}
               </div>
             ))}
           </div>

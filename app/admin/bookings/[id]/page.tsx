@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { BookingActions } from "@/components/admin/booking-actions";
 import { createSupabaseAdminClient } from "@/lib/supabase";
 import type { Booking, BookingEvent, Payment } from "@/types/database";
 
@@ -26,8 +27,8 @@ export default async function AdminBookingDetailPage({
   };
 
   return (
-    <main className="min-h-screen bg-surface pb-24 pt-24">
-      <div className="mx-auto max-w-3xl px-6">
+    <main className="min-h-screen bg-surface pb-24 pt-20">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <div className="mb-6 flex items-center gap-3">
           <Link href="/admin/bookings" className="text-sm text-on-surface-variant hover:text-on-surface">
             ← All Bookings
@@ -37,15 +38,15 @@ export default async function AdminBookingDetailPage({
         <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-primary">
           Admin — Booking Detail
         </p>
-        <h1 className="mb-1 text-3xl font-black tracking-tight text-on-surface">
+        <h1 className="mb-1 text-2xl font-black leading-tight tracking-tight text-on-surface sm:text-3xl">
           {booking.property_address}
         </h1>
-        <p className="mb-10 font-mono text-xs text-on-surface-variant">
+        <p className="mb-8 break-all font-mono text-xs text-on-surface-variant">
           {booking.id} · {booking.client_email}
         </p>
 
         {/* Summary grid */}
-        <section className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <section className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {[
             ["Booking Status", booking.booking_status],
             ["Payment Status", booking.payment_status],
@@ -58,20 +59,25 @@ export default async function AdminBookingDetailPage({
               <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
                 {label}
               </p>
-              <p className="text-sm font-bold text-on-surface">{value}</p>
+              <p className="break-words text-sm font-bold text-on-surface">{value}</p>
             </div>
           ))}
         </section>
 
+        {/* Admin actions */}
+        <div className="mb-8">
+          <BookingActions bookingId={booking.id} currentStatus={booking.booking_status} />
+        </div>
+
         {/* Payments */}
         {booking.payments?.length > 0 && (
-          <section className="mb-10">
+          <section className="mb-8">
             <h2 className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-on-surface-variant">
               Payment Records
             </h2>
             {booking.payments.map((p) => (
               <div key={p.id} className="mb-2 rounded-xl bg-surface-container p-4">
-                <div className="flex justify-between text-sm">
+                <div className="flex flex-wrap justify-between gap-1 text-sm">
                   <span className="font-bold text-on-surface">
                     {p.provider} · {p.status}
                   </span>
@@ -80,7 +86,7 @@ export default async function AdminBookingDetailPage({
                   </span>
                 </div>
                 {p.provider_reference && (
-                  <p className="mt-1 font-mono text-xs text-on-surface-variant">
+                  <p className="mt-1 break-all font-mono text-xs text-on-surface-variant">
                     Ref: {p.provider_reference}
                   </p>
                 )}
@@ -93,7 +99,7 @@ export default async function AdminBookingDetailPage({
         )}
 
         {/* Event log */}
-        <section className="mb-10">
+        <section>
           <h2 className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-on-surface-variant">
             Event Log
           </h2>
@@ -117,16 +123,6 @@ export default async function AdminBookingDetailPage({
           ) : (
             <p className="text-sm text-on-surface-variant">No events yet.</p>
           )}
-        </section>
-
-        {/* Admin actions note */}
-        <section className="rounded-xl bg-surface-container p-4 text-xs text-on-surface-variant">
-          <p className="mb-2 font-bold text-on-surface">Admin Actions (API)</p>
-          <p className="mb-1">Update status or assign photographer:</p>
-          <code className="block rounded bg-surface p-2 font-mono">
-            PATCH /api/admin/bookings/{"{id}"} ·{" "}
-            {`{ "booking_status": "assigned", "photographer_id": "uuid" }`}
-          </code>
         </section>
       </div>
     </main>
