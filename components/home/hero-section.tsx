@@ -187,6 +187,12 @@ export function HeroSection() {
               <Link href="/tracking" className={buttonStyles("ghost", "lg", true)}>
                 Track Our Shoots
               </Link>
+              <Link
+                href="/client/auth"
+                className="text-center text-[10px] font-bold uppercase tracking-[0.2em] text-primary hover:text-primary/80"
+              >
+                Log in / Create Account
+              </Link>
             </div>
 
           </div>

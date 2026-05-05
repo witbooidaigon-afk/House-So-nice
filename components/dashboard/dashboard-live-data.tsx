@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent, useState, useTransition } from "react";
 
-import { createSupabaseBrowserClient } from "@/lib/supabase";
+import { createSupabaseBrowserClient } from "@/lib/supabase-browser";
 import {
   ACTIVE_TRACKING_STATUSES,
   type RecentCompletionCard,

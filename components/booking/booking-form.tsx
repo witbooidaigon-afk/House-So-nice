@@ -80,12 +80,10 @@ function getBookingNotes(form: BookingFormData) {
   return lines.join("\n");
 }
 
-async function submitBookingRequest(form: BookingFormData) {
-  const response = await fetch("/api/bookings", {
+async function initiatePayfastPayment(form: BookingFormData): Promise<void> {
+  const response = await fetch("/api/pay/initiate", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       property_address: form.propertyAddress.trim(),
       property_type: form.propertyType,
@@ -102,8 +100,29 @@ async function submitBookingRequest(form: BookingFormData) {
 
   if (!response.ok) {
     const payload = (await response.json().catch(() => null)) as { error?: string } | null;
-    throw new Error(payload?.error || "Unable to submit the booking right now.");
+    throw new Error(payload?.error ?? "Unable to initiate payment.");
   }
+
+  const { payfastUrl, fields } = (await response.json()) as {
+    payfastUrl: string;
+    fields: Record<string, string>;
+  };
+
+  // Auto-submit a hidden form to Payfast — browser navigates away
+  const pfForm = document.createElement("form");
+  pfForm.method = "POST";
+  pfForm.action = payfastUrl;
+
+  Object.entries(fields).forEach(([key, value]) => {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = key;
+    input.value = value;
+    pfForm.appendChild(input);
+  });
+
+  document.body.appendChild(pfForm);
+  pfForm.submit();
 }
 
 export function BookingForm() {
@@ -158,11 +177,10 @@ export function BookingForm() {
     setSubmitting(true);
 
     try {
-      await submitBookingRequest(form);
-      setSubmitted(true);
+      await initiatePayfastPayment(form);
+      // Browser navigates to Payfast — component stays mounted during redirect
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : "Unable to submit the booking.");
-    } finally {
+      setSubmitError(error instanceof Error ? error.message : "Unable to initiate payment.");
       setSubmitting(false);
     }
   };
@@ -574,7 +592,7 @@ export function BookingForm() {
                       onClick={() => void handleSubmit()}
                       className={submitting ? "cursor-not-allowed opacity-70" : undefined}
                     >
-                      {submitting ? "Submitting..." : "Request This Shoot"}
+                      {submitting ? "Redirecting to payment…" : "Pay R3,000 — Secure Checkout"}
                       <ArrowRightIcon className="h-4 w-4" />
                     </Button>
                   ) : (

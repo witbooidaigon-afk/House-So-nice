@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 
 import { siteNav } from "@/data/site";
@@ -9,9 +11,13 @@ type MobileMenuProps = {
   open: boolean;
   onClose: () => void;
   pathname: string;
+  isLoggedIn: boolean;
+  userName: string | null;
 };
 
-export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
+export function MobileMenu({ open, onClose, pathname, isLoggedIn, userName }: MobileMenuProps) {
+  const firstName = userName?.split(" ")[0] ?? null;
+
   return (
     <div
       className={cn(
@@ -35,6 +41,13 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
         ))}
       </div>
       <div className="mt-5 grid gap-3">
+        <Link
+          href={isLoggedIn ? "/client/dashboard" : "/client/auth"}
+          className={buttonStyles("ghost", "md", true)}
+          onClick={onClose}
+        >
+          {isLoggedIn ? (firstName ? `Hi, ${firstName}` : "My Account") : "Log in / Sign up"}
+        </Link>
         <Link
           href="/tracking"
           className={cn(
