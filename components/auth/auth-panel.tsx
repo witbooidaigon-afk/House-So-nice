@@ -10,7 +10,7 @@ import { brandName, imageLibrary } from "@/data/site";
 import { buttonStyles } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 
-export function AuthPanel() {
+export function AuthPanel({ activeShootsCount = 0 }: { activeShootsCount?: number }) {
   const [tab, setTab] = useState<"track" | "access">("track");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -209,15 +209,17 @@ export function AuthPanel() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="rounded-[1.5rem] border border-outline-variant/50 bg-white/80 px-4 py-4">
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
-                      Shooters Out
+                      Active Shoots
                     </p>
-                    <p className="mt-3 text-3xl font-bold text-on-surface">03</p>
+                    <p className="mt-3 text-3xl font-bold text-on-surface">
+                      {String(activeShootsCount).padStart(2, "0")}
+                    </p>
                   </div>
                   <div className="rounded-[1.5rem] border border-outline-variant/50 bg-white/80 px-4 py-4">
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
-                      Queue Load
+                      Coverage
                     </p>
-                    <p className="mt-3 text-3xl font-bold text-primary">65%</p>
+                    <p className="mt-3 text-sm font-bold text-primary leading-snug">Garden Route</p>
                   </div>
                 </div>
               </form>

@@ -283,7 +283,7 @@ export function DashboardContent({
             ))}
           </div>
           <p className="mt-6 text-xs font-medium uppercase tracking-[0.16em] text-on-surface-variant/60">
-            Tracking app in development · Live data will populate automatically once connected
+            Live data updates automatically once the photographer goes active on the app
           </p>
         </section>
       </div>
