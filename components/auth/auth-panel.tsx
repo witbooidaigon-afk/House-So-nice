@@ -33,7 +33,7 @@ export function AuthPanel() {
         setAuthError(body.error ?? "Sign in failed.");
         return;
       }
-      const next = searchParams.get("next") ?? "/dashboard";
+      const next = searchParams.get("next") ?? "/admin/bookings";
       window.location.href = next;
     } catch {
       setAuthError("Network error. Please try again.");
