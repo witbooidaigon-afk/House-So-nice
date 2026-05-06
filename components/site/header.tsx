@@ -30,9 +30,15 @@ function initials(name: string) {
 export function Header({ mode = "inner" }: HeaderProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [scrolled, setScrolled] = useState(mode !== "home");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userName, setUserName] = useState<string | null>(null);
+
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setMenuOpen(false);
+  }
 
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
@@ -56,19 +62,12 @@ export function Header({ mode = "inner" }: HeaderProps) {
   }, []);
 
   useEffect(() => {
-    if (mode !== "home") {
-      setScrolled(true);
-      return;
-    }
+    if (mode !== "home") return;
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, [mode]);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
 
   const glass = mode !== "home" || scrolled || menuOpen;
   const trackingActive = pathname.startsWith("/tracking") || pathname.startsWith("/dashboard");

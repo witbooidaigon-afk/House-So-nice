@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 
 import { createSupabaseBrowserClient } from "@/lib/supabase-browser";
 
@@ -26,11 +26,7 @@ export function TwoFactorSetup() {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    void loadStatus();
-  }, []);
-
-  async function loadStatus() {
+  const loadStatus = useCallback(async () => {
     const { data } = await supabase.auth.mfa.listFactors();
     const verified = data?.totp?.find((factor: TotpFactor) => factor.status === "verified");
 
@@ -41,7 +37,12 @@ export function TwoFactorSetup() {
     }
 
     setStatus("disabled");
-  }
+  }, [supabase]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void loadStatus();
+  }, [loadStatus]);
 
   const handleEnable = async () => {
     setLoading(true);

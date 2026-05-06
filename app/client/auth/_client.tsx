@@ -62,10 +62,6 @@ function ClientAuthForm() {
     })();
   }, [next, router, supabase.auth]);
 
-  useEffect(() => {
-    setTab(requestedTab);
-  }, [requestedTab]);
-
   function switchTab(nextTab: "login" | "signup") {
     setError(null);
     setMessage(null);

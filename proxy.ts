@@ -4,12 +4,27 @@ import { type NextRequest, NextResponse } from "next/server";
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Admin + dashboard routes: check hsn-admin-session cookie (existing behavior)
+  // Admin + dashboard routes: validate hsn-admin-session JWT with Supabase
   if (pathname.startsWith("/dashboard") || pathname.startsWith("/admin")) {
     const adminSession = request.cookies.get("hsn-admin-session");
     if (!adminSession) {
       return NextResponse.redirect(new URL(`/auth?next=${pathname}`, request.url));
     }
+
+    const supabase = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      { cookies: { getAll: () => [], setAll: () => {} } }
+    );
+    const { data: { user } } = await supabase.auth.getUser(adminSession.value);
+    if (!user) {
+      const redirectResponse = NextResponse.redirect(
+        new URL(`/auth?next=${pathname}`, request.url)
+      );
+      redirectResponse.cookies.delete("hsn-admin-session");
+      return redirectResponse;
+    }
+
     return NextResponse.next();
   }
 

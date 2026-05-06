@@ -23,7 +23,7 @@ function ResetPasswordForm() {
         setReady(true);
       }
     })();
-  }, []);
+  }, [router, supabase]);
 
   const handleReset = async (e: FormEvent) => {
     e.preventDefault();

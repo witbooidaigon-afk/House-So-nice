@@ -83,7 +83,7 @@ export function DashboardLiveData({
     return () => {
       void supabase.removeChannel(channel);
     };
-  }, [refreshTrackingData]);
+  }, []);
 
   return (
     <DashboardContent
