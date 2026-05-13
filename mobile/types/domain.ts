@@ -46,6 +46,12 @@ export type BookingRecord = {
   notes: string | null;
   submitted_at: string | null;
   reviewed: boolean;
+  booking_status: string | null;
+  payment_status: string | null;
+  amount_cents: number | null;
+  preferred_date: string | null;
+  preferred_time: string | null;
+  service_name: string | null;
 };
 
 export type PhotographerConfigRecord = {

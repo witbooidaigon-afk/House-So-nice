@@ -78,6 +78,18 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       throw error;
     }
 
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", data.user.id)
+      .single();
+
+    if (profile?.role !== "photographer") {
+      await supabase.auth.signOut();
+      set({ isAuthenticating: false });
+      throw new Error("This app is for photographers only.");
+    }
+
     set({
       session: data.session,
       user: data.user,

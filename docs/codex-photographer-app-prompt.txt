@@ -1,0 +1,228 @@
+Build a React Native mobile app (Expo, TypeScript) for a single photographer working with a property media company called House So Nice based in Knysna, South Africa. The app connects to an existing Next.js website that has a live shoot-tracking portal at /tracking. The photographer uses this app to accept, start, update, and complete shoots. The website reads shoot status from an API and displays it in real time.
+
+---
+
+PROJECT OVERVIEW
+
+The website (House So Nice) is a Next.js 14 App Router site using TypeScript and Tailwind. Clients book shoots through the site and watch a tracking dashboard at /tracking that shows live shoot status. Right now the dashboard reads from a static data file (data/site.ts → activeShoots array). The mobile app replaces that static data with live updates pushed from the photographer's phone.
+
+The photographer is one person. There is no team management. The app must be lean and fast — designed for field use.
+
+---
+
+TECH STACK
+
+- Framework: Expo (SDK 51+) with TypeScript
+- Navigation: Expo Router (file-based, v3)
+- State: Zustand
+- API communication: REST over HTTPS to a Supabase backend
+- Real-time: Supabase Realtime (postgres_changes channel)
+- Auth: Supabase Auth — email/password, single hardcoded account (the photographer)
+- Styling: NativeWind (Tailwind for React Native)
+- Maps: expo-location for GPS coordinates, react-native-maps for display
+- Push notifications: Expo Notifications (FCM/APNs) for new booking alerts
+
+---
+
+SUPABASE SCHEMA
+
+Table: shoots
+  id              uuid primary key default gen_random_uuid()
+  title           text not null
+  property_address text not null
+  location_suburb  text
+  client_name     text
+  client_email    text
+  booked_at       timestamptz default now()
+  scheduled_for   timestamptz
+  status          text not null default 'pending'
+                  -- pending | confirmed | travelling | on_site | shooting | editing | delivered | cancelled
+  stage_detail    text         -- freeform detail shown on the tracker
+  photographer_lat  numeric
+  photographer_lng  numeric
+  location_updated_at timestamptz
+  image_url       text         -- cover image URL shown on tracker cards
+  created_at      timestamptz default now()
+  updated_at      timestamptz default now()
+
+Table: bookings (incoming from the website form, feeds into shoots)
+  id              uuid primary key
+  property_address text
+  property_type   text
+  timing_preference text
+  client_name     text
+  client_email    text
+  add_ons         text[]
+  notes           text
+  submitted_at    timestamptz default now()
+  reviewed        boolean default false
+
+Enable Row Level Security. The photographer's service role key bypasses RLS. The website reads shoots via the anon key with a policy: SELECT allowed for all (public read). INSERT/UPDATE only allowed for authenticated users (the photographer).
+
+---
+
+NEXT.JS INTEGRATION
+
+Add a Supabase client to the Next.js site:
+  lib/supabase.ts — createClient using NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+Replace the static activeShoots array in data/site.ts with a server-side fetch in the tracking page:
+  app/tracking/page.tsx — fetch from supabase.from('shoots').select('*').eq('status', 'shooting').or('status.eq.editing')
+
+Subscribe to real-time changes in the tracking dashboard client component using supabase.channel('shoots').on('postgres_changes', ...) so status cards update without page refresh.
+
+The website should display:
+  - Any shoot with status 'travelling', 'on_site', 'shooting', or 'editing' as an active shoot card
+  - Shoots with status 'delivered' in the Recent Completions grid
+  - If no active shoots exist, show the Idle state (already built in the dashboard component)
+
+---
+
+MOBILE APP SCREENS
+
+Screen 1 — Login
+  Email + password fields. Single account. No registration flow. On success, navigate to the Dashboard tab.
+
+Screen 2 — Dashboard (Tab: Home)
+  - Today's shoots list pulled from Supabase, ordered by scheduled_for
+  - Each shoot shows: address, status badge, scheduled time
+  - Tap a shoot → Shoot Detail
+  - FAB or header button: "New Shoot" (for unbooked walk-ins, creates a shoot record)
+  - Pull-to-refresh
+  - Pending bookings badge in header — tap to open Bookings tab
+
+Screen 3 — Shoot Detail
+  - Full shoot info: address, client, scheduled time, add-ons requested
+  - Current status shown prominently with colour coding:
+      pending → grey
+      confirmed → blue
+      travelling → amber
+      on_site → amber
+      shooting → green (camera-pulse dot)
+      editing → purple
+      delivered → green (check)
+      cancelled → red
+  - Stage detail text field (editable, pushed to Supabase on save)
+  - Status action button — context-aware based on current status:
+      pending → "Confirm Shoot"
+      confirmed → "Start Travelling"
+      travelling → "Arrived On Site"
+      on_site → "Begin Shooting"
+      shooting → "Start Editing"
+      editing → "Mark Delivered"
+  - Pressing the action button updates status in Supabase immediately; shows optimistic UI
+  - GPS button: "Share My Location" — calls expo-location, writes lat/lng to shoot row
+  - Back button returns to Dashboard
+
+Screen 4 — Bookings (Tab: Bookings)
+  - List of bookings from the bookings table where reviewed = false
+  - Each booking shows: address, property type, timing preference, client name
+  - Tap → Booking Detail: full submission, buttons to "Create Shoot" (inserts into shoots, marks booking reviewed=true) or "Dismiss"
+  - Empty state: "No new bookings"
+
+Screen 5 — Settings (Tab: Settings)
+  - Photographer name display
+  - Push notification toggle
+  - Sign out button
+  - App version
+
+---
+
+PUSH NOTIFICATIONS
+
+When a new row is inserted into the bookings table, trigger a Supabase Edge Function (Deno) that sends an Expo push notification to the photographer's device token.
+
+Edge function: supabase/functions/notify-new-booking/index.ts
+  - Triggered by a database webhook on INSERT to bookings
+  - Reads EXPO_PUSH_TOKEN from Supabase secrets
+  - Posts to https://exp.host/--/api/v2/push/send with title "New Booking" and body showing the property address
+
+Store the photographer's push token in a single-row table:
+  Table: photographer_config
+    id            int primary key default 1
+    push_token    text
+    updated_at    timestamptz
+
+The app registers for push notifications on login and upserts the token to photographer_config.
+
+---
+
+LOCATION TRACKING
+
+When status is 'travelling' or 'on_site', the app should offer an active location update option:
+  - A toggle on the Shoot Detail screen: "Broadcast Location"
+  - When on, uses expo-location watchPositionAsync (accuracy: Balanced, interval 30s)
+  - Each update writes lat/lng + location_updated_at to the shoot row
+  - The Next.js tracking portal can optionally display a location pin (future feature — write lat/lng to the DB now even if the frontend doesn't display it yet)
+  - Toggle off stops the watcher and clears lat/lng from the shoot row
+
+---
+
+ENVIRONMENT
+
+The app reads from a .env file at the root:
+  EXPO_PUBLIC_SUPABASE_URL=
+  EXPO_PUBLIC_SUPABASE_ANON_KEY=
+
+The Next.js site reads:
+  NEXT_PUBLIC_SUPABASE_URL=
+  NEXT_PUBLIC_SUPABASE_ANON_KEY=
+  SUPABASE_SERVICE_ROLE_KEY=   (server-side only, for admin writes)
+
+---
+
+FILE STRUCTURE
+
+/app
+  _layout.tsx          (root layout, auth guard)
+  (auth)/
+    login.tsx
+  (tabs)/
+    _layout.tsx        (bottom tab navigator: Home, Bookings, Settings)
+    index.tsx          (Dashboard)
+    bookings.tsx
+    settings.tsx
+  shoot/
+    [id].tsx           (Shoot Detail, dynamic route)
+
+/components
+  ShootCard.tsx
+  StatusBadge.tsx
+  BookingCard.tsx
+  ActionButton.tsx
+
+/lib
+  supabase.ts          (Supabase client)
+  notifications.ts     (push token registration)
+  location.ts          (watchPositionAsync wrapper)
+
+/store
+  useShootStore.ts     (Zustand: shoots, selected shoot, optimistic updates)
+  useAuthStore.ts      (Zustand: session, user)
+
+/supabase
+  schema.sql           (full schema, RLS policies, trigger for updated_at)
+  functions/
+    notify-new-booking/
+      index.ts
+
+---
+
+BEHAVIOUR NOTES
+
+- All status changes must update the Supabase row and reflect on the tracking portal within 1-2 seconds via Realtime
+- The app should work with no active shoot: idle dashboard with "No shoots scheduled today" empty state
+- The photographer does not see or manage client payments — out of scope
+- No image uploading in the app — images are delivered separately, the image_url on a shoot is a placeholder for future use
+- Do not build any admin panel or multi-user features — this is a single-photographer tool
+- The tone of the app should match the website: clean, minimal, high-quality. Use dark mode by default. Typography: system font is fine for the app (this is a tool, not a marketing surface)
+
+---
+
+DELIVERABLES
+
+1. Full Expo app with all screens above, connected to Supabase
+2. Supabase schema SQL file ready to run in the Supabase dashboard SQL editor
+3. Edge function for push notifications
+4. Updated lib/supabase.ts and app/tracking/page.tsx for the Next.js site (drop-in replacements)
+5. README with: local dev setup, Supabase project setup steps, environment variable list, how to run on iOS simulator and Android emulator

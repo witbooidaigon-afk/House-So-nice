@@ -10,14 +10,12 @@ export default function BookingDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const booking = useShootStore((state) => state.bookings.find((item) => item.id === id));
-  const { fetchPendingBookings, createShootFromBooking, dismissBooking } = useShootStore((state) => ({
+  const { fetchPendingBookings, createShootFromBooking } = useShootStore((state) => ({
     fetchPendingBookings: state.fetchPendingBookings,
     createShootFromBooking: state.createShootFromBooking,
-    dismissBooking: state.dismissBooking,
   }));
   const [loading, setLoading] = useState(!booking);
   const [creating, setCreating] = useState(false);
-  const [dismissing, setDismissing] = useState(false);
 
   const loadBooking = useCallback(async () => {
     if (booking) {
@@ -59,29 +57,16 @@ export default function BookingDetailScreen() {
     );
   }
 
-  const handleCreateShoot = async () => {
+  const handleAccept = async () => {
     setCreating(true);
 
     try {
       const shoot = await createShootFromBooking(booking);
       router.replace(`/shoot/${shoot.id}`);
     } catch (error) {
-      Alert.alert("Unable to create shoot", error instanceof Error ? error.message : "Please try again.");
+      Alert.alert("Unable to accept booking", error instanceof Error ? error.message : "Please try again.");
     } finally {
       setCreating(false);
-    }
-  };
-
-  const handleDismiss = async () => {
-    setDismissing(true);
-
-    try {
-      await dismissBooking(booking.id);
-      router.back();
-    } catch (error) {
-      Alert.alert("Unable to dismiss booking", error instanceof Error ? error.message : "Please try again.");
-    } finally {
-      setDismissing(false);
     }
   };
 
@@ -96,6 +81,26 @@ export default function BookingDetailScreen() {
       </Text>
 
       <View className="mt-8 gap-4">
+        <View className="rounded-[28px] border border-emerald-800/50 bg-emerald-950/40 p-5">
+          <Text className="text-sm font-medium uppercase tracking-[1.5px] text-emerald-400">Payment confirmed</Text>
+          <View className="mt-4 flex-row items-center justify-between">
+            <Text className="text-sm text-slate-300">Amount paid</Text>
+            <Text className="text-base font-semibold text-emerald-300">
+              {booking.amount_cents != null
+                ? `R ${(booking.amount_cents / 100).toFixed(2)}`
+                : "R 3,000.00"}
+            </Text>
+          </View>
+          <View className="mt-2 flex-row items-center justify-between">
+            <Text className="text-sm text-slate-300">Status</Text>
+            <View className="rounded-full bg-emerald-500/20 px-2.5 py-1">
+              <Text className="text-xs font-semibold capitalize text-emerald-400">
+                {booking.payment_status ?? "paid"}
+              </Text>
+            </View>
+          </View>
+        </View>
+
         <View className="rounded-[28px] border border-slate-800 bg-slate-900 p-5">
           <Text className="text-sm font-medium uppercase tracking-[1.5px] text-slate-500">Shoot summary</Text>
           <Text className="mt-4 text-sm text-slate-300">Property type: {booking.property_type || "Not specified"}</Text>
@@ -130,17 +135,9 @@ export default function BookingDetailScreen() {
 
       <View className="mt-8 gap-3">
         <ActionButton
-          label="Create Shoot"
-          onPress={handleCreateShoot}
+          label="Accept Booking"
+          onPress={handleAccept}
           loading={creating}
-          disabled={dismissing}
-        />
-        <ActionButton
-          label="Dismiss"
-          onPress={handleDismiss}
-          loading={dismissing}
-          disabled={creating}
-          tone="secondary"
         />
       </View>
     </ScrollView>

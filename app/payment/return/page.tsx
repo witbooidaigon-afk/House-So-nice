@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 
 import Link from "next/link";
 
+import { ClientNav } from "@/components/client/client-nav";
 import { createSupabaseAdminClient } from "@/lib/supabase";
 import type { Booking } from "@/types/database";
 
@@ -29,7 +30,9 @@ export default async function PaymentReturnPage({
   const isFailed = paymentStatus === "failed" || paymentStatus === "cancelled";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-surface p-8">
+    <>
+      <ClientNav backHref="/" backLabel="Home" />
+      <main className="flex min-h-screen items-center justify-center bg-surface p-8">
       <div className="max-w-lg text-center">
         {isPaid ? (
           <>
@@ -96,5 +99,6 @@ export default async function PaymentReturnPage({
         )}
       </div>
     </main>
+    </>
   );
 }

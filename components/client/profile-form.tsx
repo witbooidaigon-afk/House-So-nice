@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import Link from "next/link";
 
 import { createSupabaseBrowserClient } from "@/lib/supabase-browser";
+import { ClientNav } from "@/components/client/client-nav";
 import { DeleteAccountButton } from "@/components/client/delete-account-button";
 import { TwoFactorSetup } from "@/components/client/two-factor-setup";
 
@@ -45,7 +46,9 @@ export function ProfileForm({ userId, email, fullName: initialName, phone: initi
     "w-full rounded-xl border border-outline bg-surface-container px-4 py-3 text-sm text-on-surface outline-none focus:border-primary transition-colors";
 
   return (
-    <main className="min-h-screen bg-surface pb-24 pt-24">
+    <>
+      <ClientNav backHref="/client/dashboard" backLabel="Dashboard" />
+      <main className="min-h-screen bg-surface pb-24 pt-24">
       <div className="mx-auto max-w-lg px-6">
         <header className="mb-10">
           <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.3em] text-primary">
@@ -144,5 +147,6 @@ export function ProfileForm({ userId, email, fullName: initialName, phone: initi
         </div>
       </div>
     </main>
+    </>
   );
 }

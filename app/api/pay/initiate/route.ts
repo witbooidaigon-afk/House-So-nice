@@ -120,7 +120,7 @@ export async function POST(request: Request) {
     itemName: "House So Nice - Real Estate Photography",
     clientFirstName: firstName,
     clientLastName: lastName,
-    clientEmail: clientEmail,
+    clientEmail: user.email ?? clientEmail,
     returnUrl: `${siteOrigin}/payment/return?booking_id=${booking.id}`,
     cancelUrl: `${siteOrigin}/payment/cancel?booking_id=${booking.id}`,
     notifyUrl: `${siteOrigin}/api/pay/itn`,

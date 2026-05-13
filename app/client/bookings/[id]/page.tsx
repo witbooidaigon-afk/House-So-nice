@@ -1,9 +1,13 @@
 export const dynamic = "force-dynamic";
 
 import { notFound } from "next/navigation";
+import "leaflet/dist/leaflet.css";
 
 import { CancelRequestForm } from "@/components/client/cancel-request-form";
-import { createSupabaseAdminClient, createSupabaseSSRClient } from "@/lib/supabase";
+import { ClientNav } from "@/components/client/client-nav";
+import PhotographerTrackerLoader from "@/components/client/photographer-tracker-loader";
+import { requireClientAuth } from "@/lib/require-client-auth";
+import { createSupabaseAdminClient } from "@/lib/supabase";
 import type { Booking, BookingEvent } from "@/types/database";
 
 const STATUS_STEPS = [
@@ -30,18 +34,22 @@ export default async function ClientBookingDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const ssrClient = await createSupabaseSSRClient();
-  const {
-    data: { user },
-  } = await ssrClient.auth.getUser();
+  const { user } = await requireClientAuth();
 
   const admin = createSupabaseAdminClient();
-  const { data } = await admin
-    .from("bookings")
-    .select("*, booking_events(*)")
-    .eq("id", id)
-    .eq("client_id", user!.id)
-    .single();
+  const [{ data }, { data: shoot }] = await Promise.all([
+    admin
+      .from("bookings")
+      .select("*, booking_events(*)")
+      .eq("id", id)
+      .eq("client_id", user!.id)
+      .single(),
+    admin
+      .from("shoots")
+      .select("status, photographer_lat, photographer_lng")
+      .eq("booking_id", id)
+      .maybeSingle(),
+  ]);
 
   if (!data) notFound();
 
@@ -51,7 +59,9 @@ export default async function ClientBookingDetailPage({
   const hasCancellationPending = booking.cancellation_status === "requested";
 
   return (
-    <main className="min-h-screen bg-surface pb-24 pt-24">
+    <>
+      <ClientNav backHref="/client/dashboard" backLabel="Dashboard" />
+      <main className="min-h-screen bg-surface pb-24 pt-24">
       <div className="mx-auto max-w-2xl px-6">
         <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.3em] text-primary">
           Booking Detail
@@ -147,6 +157,9 @@ export default async function ClientBookingDetailPage({
           </section>
         )}
 
+        {/* Live tracking */}
+        <PhotographerTrackerLoader bookingId={id} initialShoot={shoot} />
+
         {/* Cancellation */}
         {canCancel && (
           <section>
@@ -164,5 +177,6 @@ export default async function ClientBookingDetailPage({
         )}
       </div>
     </main>
+    </>
   );
 }

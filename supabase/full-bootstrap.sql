@@ -96,71 +96,83 @@ on public.shoots
 for select
 using (true);
 
+create or replace function public.current_user_role()
+returns text
+language sql
+security definer
+stable
+set search_path = public
+as $$
+  select role from public.profiles where id = auth.uid()
+$$;
+
 drop policy if exists "authenticated_insert_shoots" on public.shoots;
-create policy "authenticated_insert_shoots"
+create policy "photographer_insert_shoots"
 on public.shoots
 for insert
 to authenticated
-with check (true);
+with check (public.current_user_role() = 'photographer');
 
 drop policy if exists "authenticated_update_shoots" on public.shoots;
-create policy "authenticated_update_shoots"
+create policy "photographer_update_shoots"
 on public.shoots
 for update
 to authenticated
-using (true)
-with check (true);
+using (public.current_user_role() = 'photographer')
+with check (public.current_user_role() = 'photographer');
 
 drop policy if exists "authenticated_delete_shoots" on public.shoots;
-create policy "authenticated_delete_shoots"
+create policy "photographer_delete_shoots"
 on public.shoots
 for delete
 to authenticated
-using (true);
+using (public.current_user_role() = 'photographer');
 
 drop policy if exists "authenticated_read_bookings" on public.bookings;
-create policy "authenticated_read_bookings"
+create policy "client_or_photographer_read_bookings"
 on public.bookings
 for select
 to authenticated
-using (true);
+using (
+  client_id = auth.uid()
+  or public.current_user_role() = 'photographer'
+);
 
 drop policy if exists "authenticated_insert_bookings" on public.bookings;
-create policy "authenticated_insert_bookings"
+create policy "anyone_insert_bookings"
 on public.bookings
 for insert
-to authenticated
 with check (true);
 
 drop policy if exists "authenticated_update_bookings" on public.bookings;
-create policy "authenticated_update_bookings"
+create policy "photographer_update_bookings"
 on public.bookings
 for update
 to authenticated
-using (true)
-with check (true);
+using (public.current_user_role() = 'photographer')
+with check (public.current_user_role() = 'photographer');
 
 drop policy if exists "authenticated_read_photographer_config" on public.photographer_config;
-create policy "authenticated_read_photographer_config"
+create policy "photographer_read_config"
 on public.photographer_config
 for select
 to authenticated
-using (true);
+using (public.current_user_role() = 'photographer');
 
 drop policy if exists "authenticated_insert_photographer_config" on public.photographer_config;
-create policy "authenticated_insert_photographer_config"
+create policy "photographer_insert_config"
 on public.photographer_config
 for insert
 to authenticated
-with check (true);
+with check (public.current_user_role() = 'photographer');
 
 drop policy if exists "authenticated_update_photographer_config" on public.photographer_config;
-create policy "authenticated_update_photographer_config"
+create policy "photographer_update_config"
 on public.photographer_config
 for update
 to authenticated
-using (true)
-with check (true);
+using (public.current_user_role() = 'photographer')
+with check (public.current_user_role() = 'photographer');
 
 insert into public.photographer_config (id, push_token)
 values (1, null)

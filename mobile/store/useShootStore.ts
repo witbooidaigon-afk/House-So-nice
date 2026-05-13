@@ -85,7 +85,6 @@ type ShootStore = {
   ) => Promise<ShootRecord>;
   advanceShootStatus: (id: string) => Promise<ShootRecord>;
   createShootFromBooking: (booking: BookingRecord) => Promise<ShootRecord>;
-  dismissBooking: (bookingId: string) => Promise<void>;
 };
 
 export const useShootStore = create<ShootStore>((set, get) => ({
@@ -137,7 +136,7 @@ export const useShootStore = create<ShootStore>((set, get) => ({
 
             const incomingBooking = payload.new as BookingRecord;
 
-            if (incomingBooking.reviewed) {
+            if (incomingBooking.booking_status !== "confirmed" || incomingBooking.payment_status !== "paid") {
               set((state) => ({
                 bookings: removeById(state.bookings, incomingBooking.id),
               }));
@@ -183,7 +182,8 @@ export const useShootStore = create<ShootStore>((set, get) => ({
     const { data, error } = await supabase
       .from("bookings")
       .select("*")
-      .eq("reviewed", false)
+      .eq("booking_status", "confirmed")
+      .eq("payment_status", "paid")
       .order("submitted_at", { ascending: false });
 
     set({ isBookingsLoading: false });
@@ -347,34 +347,25 @@ export const useShootStore = create<ShootStore>((set, get) => ({
       notes: booking.notes ?? null,
     });
 
-    const { error } = await supabase
+    const { error: bookingError } = await supabase
       .from("bookings")
-      .update({ reviewed: true })
+      .update({ booking_status: "assigned" })
       .eq("id", booking.id);
 
-    if (error) {
-      throw error;
+    if (bookingError) {
+      throw bookingError;
     }
+
+    await supabase.from("booking_events").insert({
+      booking_id: booking.id,
+      event_type: "assigned",
+      message: "Photographer accepted booking via mobile app",
+    });
 
     set((state) => ({
       bookings: removeById(state.bookings, booking.id),
     }));
 
     return createdShoot;
-  },
-
-  async dismissBooking(bookingId) {
-    const { error } = await supabase
-      .from("bookings")
-      .update({ reviewed: true })
-      .eq("id", bookingId);
-
-    if (error) {
-      throw error;
-    }
-
-    set((state) => ({
-      bookings: removeById(state.bookings, bookingId),
-    }));
   },
 }));

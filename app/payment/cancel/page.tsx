@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { ClientNav } from "@/components/client/client-nav";
+
 export default async function PaymentCancelPage({
   searchParams,
 }: {
@@ -8,7 +10,9 @@ export default async function PaymentCancelPage({
   const { booking_id } = await searchParams;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-surface p-8">
+    <>
+      <ClientNav backHref="/" backLabel="Home" />
+      <main className="flex min-h-screen items-center justify-center bg-surface p-8">
       <div className="max-w-lg text-center">
         <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-on-surface-variant">
           Cancelled
@@ -41,5 +45,6 @@ export default async function PaymentCancelPage({
         </div>
       </div>
     </main>
+    </>
   );
 }

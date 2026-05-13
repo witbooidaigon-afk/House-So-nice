@@ -132,6 +132,34 @@ export async function POST(request: NextRequest) {
     });
   }
 
+  // 11. Push-notify the photographer when payment is confirmed
+  if (isPaid) {
+    const { data: config } = await admin
+      .from("photographer_config")
+      .select("push_token")
+      .eq("id", 1)
+      .maybeSingle();
+
+    if (config?.push_token) {
+      const { data: bookingData } = await admin
+        .from("bookings")
+        .select("property_address")
+        .eq("id", payment.booking_id)
+        .maybeSingle();
+
+      await fetch("https://exp.host/--/api/v2/push/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          to: config.push_token,
+          title: "New paid booking",
+          body: `${bookingData?.property_address ?? "New property"} — payment confirmed`,
+          data: { bookingId: payment.booking_id },
+        }),
+      });
+    }
+  }
+
   // Payfast requires HTTP 200 with empty/plain body
   return new NextResponse("OK", { status: 200 });
 }

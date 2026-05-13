@@ -222,11 +222,28 @@ export const activeShoots: {
   tone: "primary" | "muted";
 }[] = [];
 
-export const pastDeliveries: {
-  title: string;
-  when: string;
-  image: string;
-}[] = [];
+export const pastDeliveries = [
+  {
+    title: "Leisure Isle Retreat",
+    when: "Delivered recently",
+    image: imageLibrary.kitchen,
+  },
+  {
+    title: "Thesen Island Home",
+    when: "Delivered recently",
+    image: imageLibrary.bedroom,
+  },
+  {
+    title: "Knysna Heads Villa",
+    when: "Delivered recently",
+    image: imageLibrary.hero,
+  },
+  {
+    title: "Plett Cliffside Apartment",
+    when: "Delivered recently",
+    image: imageLibrary.apartment,
+  },
+] as const;
 
 export const footerLinks = [
   { label: "Portfolio", href: "/portfolio" },

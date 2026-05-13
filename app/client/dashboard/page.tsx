@@ -1,23 +1,17 @@
 export const dynamic = "force-dynamic";
 
 import Link from "next/link";
-import { redirect } from "next/navigation";
 
 import { BookingStatusCard } from "@/components/client/booking-status-card";
 import { ChangePasswordButton } from "@/components/client/change-password-button";
+import { ClientNav } from "@/components/client/client-nav";
 import { LogoutButton } from "@/components/client/logout-button";
-import { createSupabaseAdminClient, createSupabaseSSRClient } from "@/lib/supabase";
+import { requireClientAuth } from "@/lib/require-client-auth";
+import { createSupabaseAdminClient } from "@/lib/supabase";
 import type { Booking } from "@/types/database";
 
 export default async function ClientDashboardPage() {
-  const ssrClient = await createSupabaseSSRClient();
-  const {
-    data: { user },
-  } = await ssrClient.auth.getUser();
-
-  if (!user) {
-    redirect("/client/auth");
-  }
+  const { user } = await requireClientAuth();
 
   const admin = createSupabaseAdminClient();
   const { data: bookings } = await admin
@@ -27,7 +21,9 @@ export default async function ClientDashboardPage() {
     .order("submitted_at", { ascending: false });
 
   return (
-    <main className="min-h-screen bg-surface pb-24 pt-24">
+    <>
+      <ClientNav backHref="/" backLabel="Home" />
+      <main className="min-h-screen bg-surface pb-24 pt-24">
       <div className="mx-auto max-w-3xl px-6">
         <header className="mb-10">
           <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.3em] text-primary">
@@ -79,5 +75,6 @@ export default async function ClientDashboardPage() {
         )}
       </div>
     </main>
+    </>
   );
 }

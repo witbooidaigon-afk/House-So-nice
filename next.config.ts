@@ -3,7 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   devIndicators: false,
   distDir: process.env.NEXT_DIST_DIR || ".next",
-images: {
+  allowedDevOrigins: ["discourse-cone-favored.ngrok-free.dev"],
+  images: {
     remotePatterns: [
       {
         protocol: "https",

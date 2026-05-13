@@ -28,7 +28,7 @@ export default function LoginScreen() {
     isAuthenticating: state.isAuthenticating,
     notificationsEnabled: state.notificationsEnabled,
   }));
-  const [email, setEmail] = useState("photographer@housesonice.com");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -88,7 +88,7 @@ export default function LoginScreen() {
                 keyboardType="email-address"
                 value={email}
                 onChangeText={setEmail}
-                placeholder="photographer@housesonice.com"
+                placeholder="Email"
                 placeholderTextColor="#64748b"
                 className="rounded-2xl border border-slate-700 bg-slate-950 px-4 py-4 text-base text-slate-50"
               />

@@ -25,7 +25,12 @@ export function BookingCard({ booking, onPress }: BookingCardProps) {
 
       <View className="mt-4 flex-row items-center justify-between border-t border-slate-800 pt-4">
         <Text className="text-sm text-slate-400">{formatDateTime(booking.submitted_at, "Just now")}</Text>
-        <Text className="text-sm font-medium text-sky-300">Review booking</Text>
+        <View className="flex-row items-center gap-2">
+          <View className="rounded-full bg-emerald-500/20 px-2.5 py-1">
+            <Text className="text-xs font-semibold text-emerald-400">Paid</Text>
+          </View>
+          <Text className="text-sm font-medium text-sky-300">Review →</Text>
+        </View>
       </View>
     </Pressable>
   );
